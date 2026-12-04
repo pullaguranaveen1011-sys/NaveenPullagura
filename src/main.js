@@ -59,11 +59,12 @@ function initPortfolio() {
   let currentCompany = 'nuveda';
   let isCompanySwitching = false;
 
-  const companies = ['nuveda', 'phantasm', 'dbase'];
+  const companies = ['nuveda', 'phantasm', 'dbase', 'personal'];
   const cardElements = {
     nuveda: document.getElementById('case-study-nuveda'),
     phantasm: document.getElementById('case-study-phantasm'),
-    dbase: document.getElementById('case-study-dbase')
+    dbase: document.getElementById('case-study-dbase'),
+    personal: document.getElementById('case-study-personal')
   };
   const workCardsCarousel = document.getElementById('work-cards-carousel');
   const indicatorItems = document.querySelectorAll('.page-indicator-vertical .indicator-item');
@@ -127,6 +128,7 @@ function initPortfolio() {
         if (cardElements.nuveda) cardElements.nuveda.classList.remove('is-leaving-up', 'is-leaving-down');
         if (cardElements.phantasm) cardElements.phantasm.classList.remove('is-leaving-up', 'is-leaving-down', 'is-active');
         if (cardElements.dbase) cardElements.dbase.classList.remove('is-leaving-up', 'is-leaving-down', 'is-active');
+        if (cardElements.personal) cardElements.personal.classList.remove('is-leaving-up', 'is-leaving-down', 'is-active');
       }
     } else {
       // Mobile: Horizontal carousel scroll to targeted card
@@ -1292,12 +1294,12 @@ function initPortfolio() {
         history.pushState(null, '', '#resume');
         switchToResume(false);
       } else if (e.deltaY < -40) {
-        // Distinct intentional scroll up from About -> back to DBASE Solutions in Work
+        // Distinct intentional scroll up from About -> back to My Personal Projects in Work
         e.preventDefault();
         lockScroll(950);
         history.pushState(null, '', '#work');
         switchToWork(false);
-        switchCompany('dbase', true);
+        switchCompany('personal', true);
       }
     }
     // In Resume view on desktop: scroll continuity back up to About
@@ -1341,9 +1343,9 @@ function initPortfolio() {
       switchToWork(!hasIntroPlayedOnce);
       switchCompany('nuveda', true);
     }
-    // 2. Work View: NuVeda swipe down -> Hero, DBASE swipe up -> About
+    // 2. Work View: NuVeda swipe down -> Hero, Personal Projects swipe up -> About
     else if (currentView === 'work') {
-      if (currentCompany === 'dbase' && diffY > 55 && isAtBottom) {
+      if (currentCompany === 'personal' && diffY > 55 && isAtBottom) {
         history.pushState(null, '', '#about');
         switchToAbout(!hasAboutIntroPlayedOnce);
       } else if (currentCompany === 'nuveda' && diffY < -55 && isAtTop) {
@@ -1351,7 +1353,7 @@ function initPortfolio() {
         switchToHero();
       }
     }
-    // 3. About View: Swipe up -> Resume, Swipe down -> Work (DBASE)
+    // 3. About View: Swipe up -> Resume, Swipe down -> Work (Personal Projects)
     else if (currentView === 'about') {
       if (diffY > 55 && isAtBottom) {
         history.pushState(null, '', '#resume');
@@ -1359,7 +1361,7 @@ function initPortfolio() {
       } else if (diffY < -55 && isAtTop) {
         history.pushState(null, '', '#work');
         switchToWork(false);
-        switchCompany('dbase', true);
+        switchCompany('personal', true);
       }
     }
     // 4. Resume View: Swipe up -> Contact, Swipe down -> About
