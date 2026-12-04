@@ -104,15 +104,18 @@ function initCaseStudy() {
     }
 
     // Smart-Hiding Navigation Bar & Whisper Pill Reveal
+    const isPersistentNav = document.body.classList.contains('theme-phantasm');
     if (navbar) {
       if (scrollTop <= topSafeZone) {
         navbar.classList.remove('is-hidden');
         document.body.classList.remove('nav-hidden');
         document.body.classList.remove('whisper-active');
       } else if (scrollTop > lastScrollTop + scrollThreshold) {
-        // User scrolling down to read -> hide top navbar for focus, reveal whisper pill
-        navbar.classList.add('is-hidden');
-        document.body.classList.add('nav-hidden');
+        // User scrolling down to read -> hide top navbar for focus (unless persistent), reveal whisper pill
+        if (!isPersistentNav) {
+          navbar.classList.add('is-hidden');
+          document.body.classList.add('nav-hidden');
+        }
         if (scrollTop > 220) {
           document.body.classList.add('whisper-active');
         }
@@ -135,8 +138,9 @@ function initCaseStudy() {
       if (allSections.length > 0) {
         const lastSec = allSections[allSections.length - 1];
         currentSectionId = lastSec.getAttribute('id');
+        const customLabel = lastSec.getAttribute('data-whisper-label');
         const h = lastSec.querySelector('h2, h1');
-        currentSectionTitle = h ? h.textContent.trim() : currentSectionId;
+        currentSectionTitle = customLabel || (h ? h.textContent.trim() : currentSectionId);
       }
     } else if (!isMobile && containerCard) {
       const cardRect = containerCard.getBoundingClientRect();
@@ -146,8 +150,9 @@ function initCaseStudy() {
         const relTop = section.getBoundingClientRect().top - cardRect.top;
         if (relTop <= 170) {
           currentSectionId = id;
+          const customLabel = section.getAttribute('data-whisper-label');
           const h = section.querySelector('h2, h1');
-          currentSectionTitle = h ? h.textContent.trim() : id;
+          currentSectionTitle = customLabel || (h ? h.textContent.trim() : id);
         }
       });
     } else {
@@ -157,16 +162,18 @@ function initCaseStudy() {
         const sectionTop = section.getBoundingClientRect().top + scrollTop - 170;
         if (scrollTop >= sectionTop) {
           currentSectionId = id;
+          const customLabel = section.getAttribute('data-whisper-label');
           const h = section.querySelector('h2, h1');
-          currentSectionTitle = h ? h.textContent.trim() : id;
+          currentSectionTitle = customLabel || (h ? h.textContent.trim() : id);
         }
       });
     }
 
     if (!currentSectionId && sections.length > 0) {
       currentSectionId = sections[0].getAttribute('id');
+      const customLabel = sections[0].getAttribute('data-whisper-label');
       const h = sections[0].querySelector('h2, h1');
-      currentSectionTitle = h ? h.textContent.trim() : currentSectionId;
+      currentSectionTitle = customLabel || (h ? h.textContent.trim() : currentSectionId);
     }
 
     if (whisperText && currentSectionTitle) {

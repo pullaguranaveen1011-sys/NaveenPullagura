@@ -207,7 +207,7 @@
             <div class="cs-snapshot-item" style="border-left: 3px solid #0D9488;">
               <span class="cs-snapshot-label">MEASURED IMPACT</span>
               <span class="cs-snapshot-val">-90% Creation Time</span>
-              <span class="cs-snapshot-sub">Cut from 45+ mins to &lt;5 mins via 3-tier AI &amp; template builder</span>
+              <span class="cs-snapshot-sub">Cut from 45–60 mins to &lt;5 mins (-90%) via 3-tier AI &amp; template builder</span>
             </div>
             <div class="cs-snapshot-item" style="border-left: 3px solid #0D9488;">
               <span class="cs-snapshot-label">ENTERPRISE SCALE</span>
@@ -351,7 +351,7 @@
               <div class="cs-matrix-cell cs-cell-legacy">
                 <div class="cs-cell-tag-row">
                   <span class="cs-cell-kicker">04 / Survey Setup</span>
-                  <span class="cs-cell-metric metric-bad">3–4 Hours / Cycle</span>
+                  <span class="cs-cell-metric metric-bad">45–60 Mins / Cycle</span>
                 </div>
                 <h4 class="cs-cell-title">Exhausting Manual Input</h4>
                 <p class="cs-cell-desc">HR managers had to write 50+ role-specific competencies and rubrics manually from scratch every cycle, causing severe fatigue.</p>
@@ -370,10 +370,10 @@
               <div class="cs-matrix-cell cs-cell-saas">
                 <div class="cs-cell-tag-row">
                   <span class="cs-cell-kicker cs-kicker-saas">AI Acceleration</span>
-                  <span class="cs-cell-metric metric-good">12-Min Synthesis</span>
+                  <span class="cs-cell-metric metric-good">&lt;5-Min Synthesis (-90%)</span>
                 </div>
                 <h4 class="cs-cell-title">AI-Assisted Survey Builder</h4>
-                <p class="cs-cell-desc">Generates calibrated role competencies, rating scales, and behavioral rubrics in 12 minutes via natural language prompts and token validation.</p>
+                <p class="cs-cell-desc">Generates calibrated role competencies, rating scales, and behavioral rubrics in under 5 minutes (-90%) via natural language prompts and token validation.</p>
               </div>
             </div>
           </div>
@@ -448,6 +448,18 @@
               <h3 class="cs-decision-title">AI-Assisted Survey Creation</h3>
               <p class="cs-decision-desc">Integrated prompt-driven 360 competency synthesis supported by a transparent AI Credits purchase and validation system.</p>
             </div>
+          </div>
+        </div>
+
+        <!-- Alternatives Considered & Trade-offs -->
+        <div class="cs-audit-card" style="margin-top: 28px;">
+          <div class="cs-audit-body">
+            <h4>Alternatives Considered &amp; Architectural Trade-offs</h4>
+            <ul style="margin: 10px 0 0 18px; display: grid; gap: 8px; color: var(--cs-text-secondary, #475569); line-height: 1.6;">
+              <li><strong>Single-Page Long Form vs. 3-Step Self-Serve Wizard:</strong> A single-page setup form created cognitive overload during subdomain, white-labeling, and verification; splitting into a 3-step progressive wizard kept onboarding under 3 minutes while preserving live brand previews.</li>
+              <li><strong>Hidden AI Token Usage vs. Pre-Flight Credit Preview:</strong> Silently deducting AI tokens caused billing anxiety for HR admins during early reviews; surfacing a pre-flight credit preview and transaction ledger ensured predictable spend before generation.</li>
+              <li><strong>LMS-Nested Menus vs. Autonomous 3-Tier SaaS IA:</strong> Retaining LMS-coupled navigation confused standalone buyers; isolating Workspace Admin, Rater Evaluation, and Wallet views let NuVeda pitch the product independently.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -528,7 +540,7 @@
             loading="lazy"
           />
           <p class="cs-post-onboarding-caption">
-            <strong>The Post-Onboarding Command Center:</strong> After completing the 3-step setup, administrators arrive at a unified dashboard displaying active 360 feedback cycles, rater completion rates, and an always-accessible AI credit balance.
+            <strong>The Post-Onboarding Command Center:</strong> After completing the 3-step setup, administrators arrive at a unified dashboard displaying active 360 feedback cycles, rater completion rates, and an always-accessible AI credit balance. <em>Note: Mockups display <strong>Nuclo 360° Survey</strong>, the early working/anonymized product name used during initial design before the NuVeda 360 rebrand.</em>
           </p>
         </div>
       </section>
@@ -650,7 +662,7 @@
             <div class="cs-principle-num">03</div>
             <h3>Speed to Value Outranks Feature Quantity</h3>
             <p>
-              By shrinking onboarding down to 3 minutes and survey creation from 4 hours to 12 minutes, we delivered immediate commercial ROI without cluttering the interface with unnecessary bells and whistles.
+              By shrinking onboarding down to under 3 minutes and survey creation from 45–60 minutes to under 5 minutes (-90%), we delivered immediate commercial ROI without cluttering the interface with unnecessary bells and whistles.
             </p>
           </div>
         </div>
@@ -676,7 +688,7 @@
             <div class="cs-metric-box">
               <div class="cs-metric-stat">-90%</div>
               <div class="cs-metric-label">Survey Creation Time</div>
-              <div class="cs-metric-sub">From ~45-60 mins of manual entry to under 5 mins (validated in timed admin task tests)</div>
+              <div class="cs-metric-sub">From 45–60 mins of manual entry to &lt;5 mins (-90%, validated in timed admin task tests)</div>
             </div>
 
             <div class="cs-metric-box">

@@ -182,6 +182,8 @@ p {
   align-items: center;
   justify-content: center;
   height: 34px;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
   background-color: transparent;
   transition: transform var(--duration-press) var(--ease-apple-spring), border-color var(--duration-hover) ease, background-color var(--duration-hover) ease;
@@ -220,10 +222,27 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   background-color: transparent;
   text-decoration: none;
   transition: transform var(--duration-press) var(--ease-apple-spring), background-color var(--duration-hover) ease, color var(--duration-hover) ease, border-color var(--duration-hover) ease;
   cursor: pointer;
+}
+
+@media (max-width: 1360px) and (min-width: 769px) {
+  .cs-navbar-inner {
+    padding: 0 24px;
+  }
+  .logo-pill {
+    font-size: 18px;
+    padding: 6px 14px;
+  }
+  .nav-pill {
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    padding: 7px 10px;
+  }
 }
 
 .nav-pill:hover,
@@ -2200,6 +2219,8 @@ body.theme-phantasm .nav-pill.active {
 }
 
 .cs-gallery-item {
+  display: flex;
+  flex-direction: column;
   background: #FFFFFF;
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 16px;
@@ -2216,12 +2237,15 @@ body.theme-phantasm .nav-pill.active {
 
 .cs-gallery-img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top center;
   display: block;
   cursor: pointer;
 }
 
 .cs-gallery-caption {
+  margin-top: auto;
   padding: 12px 16px;
   font-family: var(--font-manrope);
   font-size: 13px;
