@@ -649,6 +649,7 @@ function initPortfolio() {
       overlay.classList.remove('is-active', 'step-card', 'step-quote', 'is-exiting');
       overlay.setAttribute('aria-hidden', 'true');
       isIntroPlaying = false;
+      lockScroll(1100);
       switchCompany('nuveda', true);
     };
 
@@ -1250,7 +1251,7 @@ function initPortfolio() {
     // Scrolling down from Hero -> Work view (NuVeda)
     if (currentView === 'hero' && e.deltaY > 15) {
       e.preventDefault();
-      lockScroll(850);
+      lockScroll(1350);
       history.pushState(null, '', '#work');
       switchToWork(!hasIntroPlayedOnce);
       switchCompany('nuveda', true);
@@ -1263,9 +1264,10 @@ function initPortfolio() {
       if (e.deltaY > 28) {
         if (currentIdx < companies.length - 1) {
           e.preventDefault();
+          lockScroll(750);
           switchCompany(companies[currentIdx + 1]);
         } else {
-          // Seamless scroll continuity: After DBASE Solutions, scroll directly into About with inertia lock!
+          // Seamless scroll continuity: After Personal Projects, scroll directly into About with inertia lock!
           e.preventDefault();
           lockScroll(950);
           history.pushState(null, '', '#about');
@@ -1274,6 +1276,7 @@ function initPortfolio() {
       } else if (e.deltaY < -28) {
         if (currentIdx > 0) {
           e.preventDefault();
+          lockScroll(750);
           switchCompany(companies[currentIdx - 1]);
         } else if (currentIdx === 0 && window.scrollY <= 10) {
           e.preventDefault();

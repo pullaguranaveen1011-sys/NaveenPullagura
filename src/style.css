@@ -2613,7 +2613,7 @@ html.preload-phantasm-projects .view-phantasm-projects {
   flex: 0 0 360px;
   max-width: 360px;
   height: 100%;
-  padding: 4px 0;
+  padding: 4px 0 24px 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -4648,15 +4648,19 @@ html.preload-phantasm-projects .view-phantasm-projects {
 }
 
 .project-card-item.is-clickable:hover .project-card-cta {
-  background: var(--color-primary-blue, #022EB4);
-  border-color: var(--color-primary-blue, #022EB4);
-  color: #FFFFFF;
+  background: var(--color-primary-blue, #022EB4) !important;
+  border-color: var(--color-primary-blue, #022EB4) !important;
+  color: #FFFFFF !important;
   box-shadow: 0 4px 14px rgba(2, 46, 180, 0.22);
 }
 
+.project-card-item.is-clickable:hover .project-card-cta span {
+  color: #FFFFFF !important;
+}
+
 .project-card-item.is-clickable:hover .project-card-cta .project-card-cta-icon {
-  background: rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
   transform: translateX(3px);
 }
 
@@ -7467,6 +7471,21 @@ html[data-theme="obsidian-dark"] .project-card-cta-icon,
 html[data-theme="electric-indigo"] .project-card-cta-icon {
   background: rgba(255, 255, 255, 0.08) !important;
   color: var(--color-primary-blue) !important;
+}
+
+html[data-mode="dark"] .project-card-item.is-clickable:hover .project-card-cta,
+html[data-theme="obsidian-dark"] .project-card-item.is-clickable:hover .project-card-cta,
+html[data-theme="electric-indigo"] .project-card-item.is-clickable:hover .project-card-cta {
+  background: var(--color-primary-blue) !important;
+  border-color: var(--color-primary-blue) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-mode="dark"] .project-card-item.is-clickable:hover .project-card-cta .project-card-cta-icon,
+html[data-theme="obsidian-dark"] .project-card-item.is-clickable:hover .project-card-cta .project-card-cta-icon,
+html[data-theme="electric-indigo"] .project-card-item.is-clickable:hover .project-card-cta .project-card-cta-icon {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
 }
 
 /* AI Chat Dark Mode Polish */
