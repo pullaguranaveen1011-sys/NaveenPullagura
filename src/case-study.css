@@ -107,7 +107,7 @@ p {
   transform: translateX(-50%);
   width: 1000px;
   height: 600px;
-  background: radial-gradient(circle at 50% 30%, rgba(2, 46, 180, 0.035) 0%, rgba(250, 249, 246, 0) 70%);
+  background: none;
   pointer-events: none;
   z-index: 0;
 }
@@ -126,7 +126,7 @@ p {
 .cs-reading-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--color-primary-blue) 0%, var(--cs-teal-primary) 100%);
+  background: var(--cs-teal-primary);
   transition: width 0.1s linear;
 }
 
@@ -356,21 +356,14 @@ body.nav-hidden .cs-container-frame {
 }
 
 .cs-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   font-family: var(--font-jetbrains);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cs-teal-primary);
-  background: var(--cs-teal-soft);
-  border: 1px solid var(--cs-teal-border);
-  padding: 5px 14px;
-  border-radius: 100px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  margin-bottom: 12px;
 }
 
 /* Main Section Heading — Prestigious Balthazar / Georgia Serif */
@@ -574,13 +567,11 @@ body.nav-hidden .cs-container-frame {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
-  border-radius: 100px;
-  background: var(--cs-teal-soft);
-  border: 1px solid var(--cs-teal-border);
-  font-family: var(--font-manrope);
-  font-size: 12px;
+  font-family: var(--font-jetbrains);
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--cs-teal-primary);
   white-space: nowrap;
   flex-shrink: 0;
@@ -882,23 +873,17 @@ body.nav-hidden .cs-container-frame {
 }
 
 .cs-cell-metric {
-  font-family: var(--font-manrope);
+  font-family: var(--font-jetbrains);
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 100px;
 }
 
 .metric-bad {
-  background: #FEE2E2;
   color: #B91C1C;
-  border: 1px solid #FECACA;
 }
 
 .metric-good {
-  background: #CCFBF1;
   color: #0F766E;
-  border: 1px solid #99F6E4;
 }
 
 .cs-cell-title {
@@ -968,12 +953,12 @@ body.nav-hidden .cs-container-frame {
 
 .cs-compare-card.card-previous {
   border-color: var(--cs-red-border);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFD 100%);
+  background: #FFFFFF;
 }
 
 .cs-compare-card.card-current {
   border-color: var(--cs-teal-border);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFD 100%);
+  background: #FFFFFF;
 }
 
 .cs-compare-badge-row {
@@ -1275,20 +1260,14 @@ body.nav-hidden .cs-container-frame {
 }
 
 .cs-step-pill-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-manrope);
+  display: inline-block;
+  font-family: var(--font-jetbrains);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cs-teal-primary);
-  background: var(--cs-teal-soft);
-  border: 1px solid var(--cs-teal-border);
-  padding: 4px 12px;
-  border-radius: 100px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .cs-step-text-col h3 {
@@ -1655,7 +1634,7 @@ body.nav-hidden .cs-container-frame {
    ========================================================================== */
 .cs-footer {
   margin-top: 120px;
-  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+  background: #0F766E;
   border-radius: 24px;
   padding: 56px 48px;
   color: #FFFFFF;
@@ -1791,7 +1770,7 @@ body.theme-calf {
 }
 
 body.theme-calf .cs-reading-progress-fill {
-  background: linear-gradient(90deg, var(--color-primary-blue) 0%, #FF6B00 100%);
+  background: #FF6B00;
 }
 
 body.theme-calf .cs-page-wrapper {
@@ -1817,8 +1796,8 @@ body.theme-calf .cs-hero-clean-img:hover {
 
 body.theme-calf .cs-eyebrow {
   color: #EA580C;
-  background: #FFF7ED;
-  border-color: #FED7AA;
+  background: transparent;
+  border-color: transparent;
 }
 
 body.theme-calf .cs-pillar-icon {
@@ -1847,7 +1826,7 @@ body.theme-calf .cs-status-pill.pill-green {
 
 body.theme-calf .cs-compare-card.card-current {
   border-color: #FED7AA;
-  background: linear-gradient(180deg, #FFFFFF, #FFFAF5);
+  background: #FFFFFF;
 }
 
 body.theme-calf .card-current .cs-compare-list li::before {
@@ -1909,8 +1888,8 @@ body.theme-calf .badge-saas {
 }
 
 body.theme-calf .cs-footer {
-  background: linear-gradient(135deg, #9A3412 0%, #C2410C 50%, #EA580C 100%);
-  box-shadow: 0 16px 40px -10px rgba(234, 88, 12, 0.35);
+  background: #9A3412;
+  box-shadow: none;
 }
 
 body.theme-calf .cs-footer-btn-primary {
@@ -1947,8 +1926,8 @@ body.theme-nucoach {
 }
 
 body.theme-nucoach .cs-footer {
-  background: linear-gradient(135deg, #3730A3 0%, #4F46E5 50%, #6366F1 100%);
-  box-shadow: 0 16px 40px -10px rgba(99, 102, 241, 0.35);
+  background: #3730A3;
+  box-shadow: none;
 }
 
 body.theme-nucoach .cs-footer-btn-primary {
@@ -1973,13 +1952,13 @@ body.theme-nucoach .cs-footer-btn-secondary:hover {
 }
 
 body.theme-nucoach .cs-reading-progress-fill {
-  background: linear-gradient(90deg, var(--color-primary-blue) 0%, #6366F1 100%);
+  background: #6366F1;
 }
 
 body.theme-nucoach .cs-eyebrow {
   color: #4F46E5;
-  background: #EEF2FF;
-  border-color: #C7D2FE;
+  background: transparent;
+  border-color: transparent;
 }
 
 body.theme-nucoach .cs-pillar-icon,
@@ -2042,7 +2021,7 @@ body.theme-nucoach .cs-status-pill.pill-green {
 
 body.theme-nucoach .cs-compare-card.card-current {
   border-color: #C7D2FE;
-  background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
+  background: #FFFFFF;
 }
 
 body.theme-nucoach .card-current .cs-compare-list li::before {
@@ -2069,13 +2048,13 @@ body.theme-phantasm {
 }
 
 body.theme-phantasm .cs-reading-progress-fill {
-  background: linear-gradient(90deg, #B45309 0%, #78350F 100%);
+  background: #78350F;
 }
 
 body.theme-phantasm .cs-eyebrow {
   color: #78350F;
-  background: #FDF8F0;
-  border-color: #EAD9C9;
+  background: transparent;
+  border-color: transparent;
 }
 
 body.theme-phantasm .cs-pillar-icon,
@@ -2107,7 +2086,7 @@ body.theme-phantasm .cs-status-pill.pill-green {
 
 body.theme-phantasm .cs-compare-card.card-current {
   border-color: #EAD9C9;
-  background: linear-gradient(180deg, #FFFFFF, #FDF8F0);
+  background: #FFFFFF;
 }
 
 body.theme-phantasm .card-current .cs-compare-list li::before {
@@ -2123,8 +2102,8 @@ body.theme-phantasm .cs-metric-stat {
 }
 
 body.theme-phantasm .cs-footer {
-  background: linear-gradient(135deg, #451A03 0%, #78350F 50%, #854D0E 100%);
-  box-shadow: 0 16px 40px -10px rgba(120, 53, 15, 0.45);
+  background: #451A03;
+  box-shadow: none;
 }
 
 body.theme-phantasm .cs-footer-btn-primary {
@@ -2371,7 +2350,7 @@ body.theme-phantasm .nav-pill.active {
 .cs-video-placeholder-box {
   width: 100%;
   min-height: 420px;
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  background: #0F172A;
   border-radius: 16px;
   border: 1px dashed rgba(255, 255, 255, 0.2);
   display: flex;
@@ -2483,56 +2462,38 @@ body.theme-phantasm .nav-pill.active {
 }
 
 .cs-media-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   font-family: var(--font-jetbrains);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 100px;
-  background: rgba(15, 23, 42, 0.04);
-  color: #475569;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #64748B;
   white-space: nowrap;
 }
 
 .cs-media-tag.tag-legacy {
-  background: #FEF2F2;
-  color: #DC2626;
-  border-color: #FECACA;
+  color: #B91C1C;
 }
 
 .cs-media-tag.tag-update {
-  background: #EFF6FF;
-  color: #022EB4;
-  border-color: #BFDBFE;
+  color: #1D4ED8;
 }
 
 .cs-media-tag.tag-v2 {
-  background: #FFF7ED;
-  color: #EA580C;
-  border-color: #FED7AA;
+  color: #C2410C;
 }
 
 .cs-media-tag.tag-android {
-  background: #ECFDF5;
-  color: #059669;
-  border-color: #A7F3D0;
+  color: #047857;
 }
 
 .cs-media-tag.tag-ios {
-  background: #F5F3FF;
-  color: #7C3AED;
-  border-color: #DDD6FE;
+  color: #6D28D9;
 }
 
 .cs-media-tag.tag-nucoach {
-  background: #EEF2FF;
-  color: #4F46E5;
-  border-color: #C7D2FE;
+  color: #4338CA;
 }
 
 .cs-mobile-grid {
@@ -2602,8 +2563,8 @@ body.theme-phantasm .nav-pill.active {
 
 body.theme-nucoach .cs-story-callout {
   border-color: rgba(99, 102, 241, 0.16);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFF 100%);
-  box-shadow: 0 2px 12px -2px rgba(99, 102, 241, 0.06);
+  background: #FFFFFF;
+  box-shadow: 0 2px 12px -2px rgba(99, 102, 241, 0.04);
 }
 
 .cs-story-callout-header {
@@ -2614,24 +2575,17 @@ body.theme-nucoach .cs-story-callout {
 }
 
 .cs-story-callout-tag {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   font-family: var(--font-jetbrains);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cs-teal-primary);
-  background: var(--cs-teal-soft);
-  border: 1px solid var(--cs-teal-border);
-  padding: 3.5px 12px;
-  border-radius: 100px;
 }
 
 body.theme-nucoach .cs-story-callout-tag {
   color: #4F46E5;
-  background: #EEF2FF;
-  border-color: #C7D2FE;
 }
 
 .cs-story-callout-title {
@@ -3223,12 +3177,9 @@ body.theme-nucoach .cs-mobile-feature-card {
 .cs-module-tag {
   font-family: var(--font-jetbrains);
   font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: #F1F5F9;
-  color: #475569;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748B;
 }
 
 .cs-module-card h4 {
@@ -3252,7 +3203,7 @@ body.theme-nucoach .cs-mobile-feature-card {
 .cs-module-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 6px 14px;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid rgba(15, 23, 42, 0.06);
@@ -3260,21 +3211,14 @@ body.theme-nucoach .cs-mobile-feature-card {
 
 .cs-module-chip {
   font-family: var(--font-manrope);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #475569;
-  background: #F8FAFC;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 4px 9px;
-  border-radius: 6px;
   letter-spacing: -0.01em;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .cs-module-card:hover .cs-module-chip {
-  background: #FFF7ED;
-  border-color: #FED7AA;
-  color: #C2410C;
+  color: #0F172A;
 }
 
 .cs-module-points {
