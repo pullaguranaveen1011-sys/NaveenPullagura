@@ -1,25 +1,27 @@
 /**
  * Contact Form Controller
- * Implements modern web guidance:
+ * Honest Email-Client Flow (no backend):
  * - :user-invalid and :user-valid validation states
  * - WeakMap interaction state tracking for fallbacks
  * - Synchronized aria-invalid states
  * - 1-Click direct email copy with tactile feedback
- * - Dynamic mailto client link generation
- * - Form submission state, loading animation, and success confirmation card
+ * - Live prefilled mailto: link generation without claiming backend delivery
  */
+
+const CONTACT_EMAIL = 'pullaguranaveen1011@gmail.com';
 
 export function setupContactForm(scope = document) {
   const form = scope.querySelector('#contact-form');
-  const container = scope.querySelector('#contact-form-container');
   const successState = scope.querySelector('#contact-success-state');
-  const submitBtn = scope.querySelector('#contact-submit-btn');
   const resetBtn = scope.querySelector('#success-reset-btn');
   const copyBtn = scope.querySelector('#copy-email-btn');
   const fallbackMailLink = scope.querySelector('#fallback-mail-link');
-  const intentPills = scope.querySelectorAll('.intent-pill');
+  const preparedMailBtn = scope.querySelector('#prepared-mailto-btn');
+  const successTitle = scope.querySelector('#contact-success-state .success-title');
   const dynamicDesc = scope.querySelector('#success-dynamic-desc');
-  const recapTopic = scope.querySelector('#recap-topic');
+  const recapSender = scope.querySelector('#recap-topic');
+  const recapStatus = scope.querySelector('#recap-status');
+  let handlerCheckTimer = null;
 
   if (!form) return;
 
@@ -80,61 +82,40 @@ export function setupContactForm(scope = document) {
     }
   });
 
-  // 2. Intent Radio Pills Interactive Selection
-  intentPills.forEach((pill) => {
-    const radio = pill.querySelector('input[type="radio"]');
-    if (!radio) return;
-
-    radio.addEventListener('change', () => {
-      intentPills.forEach((p) => p.classList.remove('is-selected'));
-      if (radio.checked) {
-        pill.classList.add('is-selected');
-      }
-      updateFallbackMailto();
-    });
-
-    pill.addEventListener('click', () => {
-      if (!radio.checked) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    });
-  });
-
-  // 3. Dynamic mailto link update based on user typed fields
-  function updateFallbackMailto() {
-    if (!fallbackMailLink) return;
+  // 2. Dynamic mailto link builder from the actual 3 form fields
+  function buildMailtoHref() {
     const nameInput = form.querySelector('#contact-name');
     const emailInput = form.querySelector('#contact-email');
     const messageInput = form.querySelector('#contact-message');
-    const companyInput = form.querySelector('#contact-company');
-    const checkedPill = form.querySelector('input[name="inquiry_type"]:checked');
 
     const name = nameInput ? nameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
-    const company = companyInput ? companyInput.value.trim() : '';
     const message = messageInput ? messageInput.value.trim() : '';
-    const intent = checkedPill ? checkedPill.value : 'Product Design Inquiry';
 
-    let subject = `Design Inquiry: ${intent}`;
+    let subject = 'Design Inquiry';
     if (name) subject += ` - ${name}`;
-    if (company) subject += ` (${company})`;
 
     let body = message ? `${message}\n\n` : '';
     if (name || email) {
-      body += `---\nFrom: ${name || 'Prospective Collaborator'}\nEmail: ${email || 'Not provided'}`;
-      if (company) body += `\nCompany: ${company}`;
+      body += `---\nFrom: ${name || 'Not provided'}\nReply Email: ${email || 'Not provided'}`;
     }
 
-    fallbackMailLink.href = `mailto:pullaguranaveen101199@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  // 4. One-Click Direct Email Copy Button with Tooltip / State Feedback
+  function updateFallbackMailto() {
+    const href = buildMailtoHref();
+    if (fallbackMailLink) fallbackMailLink.href = href;
+    if (preparedMailBtn) preparedMailBtn.href = href;
+    return href;
+  }
+
+  // 3. One-Click Direct Email Copy Button with Tooltip / State Feedback
   if (copyBtn) {
     let copyTimeout = null;
     copyBtn.addEventListener('click', async (e) => {
       e.preventDefault();
-      const emailToCopy = 'pullaguranaveen101199@gmail.com';
+      const emailToCopy = CONTACT_EMAIL;
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(emailToCopy);
@@ -163,11 +144,10 @@ export function setupContactForm(scope = document) {
     });
   }
 
-  // 5. Form Submission Handler
+  // 4. Form Submission Handler (Attempt mailto launch honestly — never claim confirmed delivery or app open)
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    // Force validation on all fields
     const inputs = form.querySelectorAll('input[required], textarea[required]');
     let firstInvalid = null;
 
@@ -189,79 +169,86 @@ export function setupContactForm(scope = document) {
       return;
     }
 
-    // Set loading state
-    if (submitBtn) {
-      submitBtn.classList.add('is-loading');
-      submitBtn.disabled = true;
-    }
+    clearTimeout(handlerCheckTimer);
 
     const formData = new FormData(form);
-    const submission = {
-      name: formData.get('name') || '',
-      email: formData.get('email') || '',
-      company: formData.get('company') || '',
-      inquiry_type: formData.get('inquiry_type') || 'Full-Time Role',
-      message: formData.get('message') || '',
-      timestamp: new Date().toISOString(),
-    };
+    const senderName = String(formData.get('name') || '').trim();
+    const senderEmail = String(formData.get('email') || '').trim();
+    const mailtoUrl = updateFallbackMailto();
 
-    // Store in localStorage for persistence
-    try {
-      const stored = JSON.parse(localStorage.getItem('naveen_portfolio_inquiries') || '[]');
-      stored.push(submission);
-      localStorage.setItem('naveen_portfolio_inquiries', JSON.stringify(stored));
-    } catch (err) {
-      console.warn('Could not save to localStorage', err);
+    if (successTitle) {
+      successTitle.textContent = 'Attempted to Open Email App';
+    }
+    if (dynamicDesc) {
+      dynamicDesc.textContent = `A mailto request to ${CONTACT_EMAIL} was triggered, but browsers cannot confirm whether a mail app opened. If nothing appeared, copy ${CONTACT_EMAIL} from the Direct Email card on the left and send your note manually.`;
+    }
+    if (recapSender) {
+      recapSender.textContent = senderEmail ? `${senderName} (${senderEmail})` : senderName || 'Included in email link';
+    }
+    if (recapStatus) {
+      recapStatus.textContent = 'Mail app launch attempted (not confirmed)';
     }
 
-    // Simulate fast realistic network dispatch
-    setTimeout(() => {
-      if (submitBtn) {
-        submitBtn.classList.remove('is-loading');
-        submitBtn.disabled = false;
-      }
+    form.style.display = 'none';
+    if (successState) {
+      successState.dataset.preparedMailto = mailtoUrl;
+      successState.dataset.mailtoOutcome = 'attempted';
+      successState.style.display = 'flex';
+      successState.setAttribute('aria-hidden', 'false');
+    }
 
-      // Populate success card
-      if (dynamicDesc && submission.name) {
-        dynamicDesc.textContent = `Thanks, ${submission.name}! Your note has been received. I'll get back to you within 24 hours at ${submission.email}.`;
-      }
-      if (recapTopic) {
-        recapTopic.textContent = submission.inquiry_type || 'General Opportunity';
-      }
+    let leftFocus = false;
+    const markLeftFocus = () => { leftFocus = true; };
+    window.addEventListener('blur', markLeftFocus, { once: true });
+    document.addEventListener('visibilitychange', markLeftFocus, { once: true });
 
-      // Smooth switch to success state
-      form.style.display = 'none';
+    let blockedImmediate = false;
+    try {
+      if (preparedMailBtn) {
+        preparedMailBtn.click();
+      } else {
+        window.location.href = mailtoUrl;
+      }
+    } catch {
+      blockedImmediate = true;
+    }
+
+    if (blockedImmediate) {
+      window.removeEventListener('blur', markLeftFocus);
+      document.removeEventListener('visibilitychange', markLeftFocus);
+      if (recapStatus) {
+        recapStatus.textContent = 'Mail link blocked here; use direct email';
+      }
+      if (dynamicDesc) {
+        dynamicDesc.textContent = `Opening external email links is blocked in this view. Copy ${CONTACT_EMAIL} from the Direct Email card on the left (or use Copy) to email directly.`;
+      }
       if (successState) {
-        successState.style.display = 'flex';
-        successState.setAttribute('aria-hidden', 'false');
+        successState.dataset.mailtoOutcome = 'blocked';
       }
-    }, 550);
+      return;
+    }
+
+    handlerCheckTimer = setTimeout(() => {
+      window.removeEventListener('blur', markLeftFocus);
+      document.removeEventListener('visibilitychange', markLeftFocus);
+      if (!leftFocus && document.visibilityState === 'visible') {
+        if (recapStatus) {
+          recapStatus.textContent = 'Attempted; no email-app switch detected';
+        }
+        if (dynamicDesc) {
+          dynamicDesc.textContent = `No email window switch was detected (often blocked in embedded previews or when no mail handler is set). Copy ${CONTACT_EMAIL} from the Direct Email card to email directly, or retry below.`;
+        }
+        if (successState) {
+          successState.dataset.mailtoOutcome = 'no-handler-detected';
+        }
+      }
+    }, 450);
   });
 
-  // 6. Reset Handler (Send Another Note)
+  // 5. Reset Handler (Edit Note)
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      form.reset();
-      const inputs = form.querySelectorAll('input, textarea');
-      inputs.forEach((input) => {
-        dirtyState.delete(input);
-        input.classList.remove('user-invalid-fallback', 'user-valid-fallback');
-        input.removeAttribute('aria-invalid');
-      });
-
-      // Reset intent pills
-      intentPills.forEach((p, idx) => {
-        if (idx === 0) {
-          p.classList.add('is-selected');
-          const radio = p.querySelector('input[type="radio"]');
-          if (radio) radio.checked = true;
-        } else {
-          p.classList.remove('is-selected');
-        }
-      });
-
-      updateFallbackMailto();
-
+      clearTimeout(handlerCheckTimer);
       if (successState) {
         successState.style.display = 'none';
         successState.setAttribute('aria-hidden', 'true');

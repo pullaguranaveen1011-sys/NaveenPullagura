@@ -8556,3 +8556,51 @@ body.theme-scrubbing * {
   }
 }
 
+/* Nonvisual Accessibility: Skip Link, Keyboard Focus Rings & Reduced Motion */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100001;
+  background: var(--color-primary-blue, #022EB4);
+  color: #FFFFFF;
+  font-family: var(--font-manrope);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-blue, #022EB4);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .work-intro-overlay,
+  .about-intro-overlay,
+  .contact-intro-overlay,
+  .resume-intro-overlay,
+  .cascade-page-transition,
+  .curtain-page-transition {
+    display: none !important;
+  }
+}
+

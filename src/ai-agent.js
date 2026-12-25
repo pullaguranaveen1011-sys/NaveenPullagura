@@ -10,11 +10,11 @@
 const NAVEEN_KNOWLEDGE = {
   profile: {
     name: "Naveen Pullagura",
-    title: "Product Designer · B2B SaaS & AI Systems",
-    currentCompany: "NuVeda Learning (Lead Product Designer)",
+    title: "Product Designer · Enterprise AI & B2B SaaS",
+    currentCompany: "NuVeda Learning (Product Designer · Project Lead)",
     location: "Eluru, Andhra Pradesh, India",
     education: "Bachelor of Technology (B.Tech) in Engineering",
-    email: "pullaguranaveen101199@gmail.com",
+    email: "pullaguranaveen1011@gmail.com",
     phone: "+91 90323 53678",
     linkedin: "https://www.linkedin.com/in/naveen-pullagura-ab7217246/",
     behance: "https://www.behance.net/naveenpullagura",
@@ -43,7 +43,7 @@ const NAVEEN_KNOWLEDGE = {
       name: "CRAFT",
       quote: "Carry intent from the system down to every detail.",
       detail:
-        "Craft is not superficial decoration; it is systemic precision. From mathematical design token scales and WCAG 2.1 AA accessibility down to micro-interactions and 95% design-to-code fidelity with engineers, Naveen ensures the finished shipped product feels effortless."
+        "Craft is not superficial decoration; it is systemic precision. From mathematical design token scales and accessibility states down to micro-interactions and close design-to-code pairing with engineers, Naveen ensures the shipped product feels effortless."
     }
   ],
 
@@ -51,17 +51,17 @@ const NAVEEN_KNOWLEDGE = {
     nuveda360: {
       title: "NuVeda 360",
       type: "0-to-1 SaaS Unbundling & Survey Generator",
-      role: "Lead Product Designer (June 2025 – Present)",
+      role: "Product Designer · Project Lead (June 2025 – Present)",
       link: "/nuveda-360.html",
       problem:
-        "NuVeda had a powerful multi-rater survey tool trapped inside a monolithic legacy LMS. It took users over 30 minutes of tedious manual entry to create a single 360-degree feedback survey, and enterprise buyers couldn't adopt it without purchasing the entire heavy LMS suite.",
+        "NuVeda had a multi-rater survey tool trapped inside a monolithic legacy LMS. Creating a 360-degree feedback survey required tedious manual entry in unformatted tables, and enterprise buyers couldn't adopt it without the full LMS suite.",
       solution:
-        "Naveen unbundled the survey tool into an autonomous, commercial B2B SaaS platform. He engineered an AI-assisted survey generator that crafts contextual competency surveys from natural language prompts, a 3-step white-label setup wizard completed in under 3 minutes, and a transparent credit-economy pay-per-response pricing model.",
+        "Naveen unbundled the survey tool into a standalone B2B SaaS architecture. He designed a 3-tier survey builder (AI prompt assistant, templates, manual), a 3-step self-serve white-label setup wizard, and a pre-flight AI credit wallet & transaction ledger.",
       impact: [
-        "90% reduction in survey creation time (from 30+ minutes down to 3 minutes).",
-        "Streamlined buyer onboarding to under 3 minutes.",
-        "Engineered a 100% white-label design token system allowing 100+ enterprise clients to rebrand instantly.",
-        "Transitioned product from internal tool into a revenue-generating standalone SaaS."
+        "Replaced deep LMS menus and manual table entry with a 3-tier guided/AI survey creation workflow.",
+        "Streamlined buyer onboarding with a 3-step self-serve subdomain, branding, and verification wizard.",
+        "Designed a multi-tenant white-label theming engine with live rater portal preview.",
+        "Delivered tokenized Figma specs and edge states to transition the tool into standalone SaaS."
       ],
       tags: ["SaaS Unbundling", "AI Survey Generator", "Tokens Studio", "Design Systems", "Credit Economy"]
     },
@@ -69,54 +69,54 @@ const NAVEEN_KNOWLEDGE = {
     calf: {
       title: "CALF 2.0",
       type: "Enterprise Learning Management System Overhaul",
-      role: "Product Designer (NuVeda Learning)",
+      role: "Product Designer · Project Lead (NuVeda Learning)",
       link: "/calf.html",
       problem:
-        "A legacy multi-tenant LMS suffered from multi-decade usability debt: 60+ critical navigation bottlenecks, confusing multi-tier permissions, and disjointed experiences across 4 disparate user archetypes (Admin, Manager, Facilitator, Learner).",
+        "A legacy multi-tenant LMS suffered from unstandardized typography, fragmented multi-tier navigation across 4 user roles (Admin, Manager, Facilitator, Learner), and uncapped cloud storage & email usage.",
       solution:
-        "Naveen spearheaded the end-to-end UX architecture overhaul. He unified navigation hierarchies, built role-tailored workspaces, designed real-time behavioral analytics dashboards, and introduced gamified learning loops (streaks, badges, tangible milestones) to drive voluntary learner retention.",
+        "Naveen led a two-phase overhaul informed by CX client feedback loops: Phase 1 UI hygiene followed by CALF 2.0 role-tailored workspaces, a revamp of course authoring & preview, multi-tenant theming, and an 80%/95% FinOps quota & top-up hub.",
       impact: [
-        "Eliminated 60+ legacy navigation bottlenecks and cognitive dead-ends.",
-        "Delivered role-specific interfaces for 4 distinct enterprise personas.",
-        "Increased learner completion rates through micro-interactions and gamification mechanics.",
-        "Built a modular Figma library that boosted engineering sprint velocity by 20%."
+        "Separated shared admin menus into 4 role-scoped workspaces across upGrad, NIIT, and TransformMe deployments.",
+        "Re-architected course creation and learner preview workflows informed by CX client feedback.",
+        "Designed self-serve storage cleanup and credit top-up flows with soft 80%/95% warnings.",
+        "Delivered a centralized Figma Tokens Studio library across Web, Tablet, and Mobile."
       ],
-      tags: ["Enterprise LMS", "Role-Based Access", "Gamification", "Multi-Tenant", "Analytics"]
+      tags: ["Enterprise LMS", "Role-Based Access", "FinOps Governance", "Multi-Tenant", "Design Tokens"]
     },
 
     nucoach: {
       title: "NU Coach",
       type: "AI Conversational Coaching & Roleplay Platform",
-      role: "Product Designer (NuVeda Learning)",
+      role: "Product Designer · Project Lead (NuVeda Learning)",
       link: "/nu-coach.html",
       problem:
-        "Traditional leadership and corporate sales training relied on passive video modules with near-zero behavioral change. An early AI prototype existed, but users felt alienated by sterile text prompts, unpredictable response latency, and lack of realistic tension.",
+        "PM Deepak's initial Lovable AI proof-of-concept tested LLM roleplay concepts, while infinite vertical scrolling, multi-tile video grids, and missing audio failure states disrupted learner focus.",
       solution:
-        "Naveen redesigned NU Coach into a real-time conversational workplace coaching simulator. He designed voice-first roleplay scenarios (e.g., tough performance reviews, negotiation crises), modeled the 5 essential AI UI states (latency skeletons, streaming tokens, low confidence, graceful fallbacks, human-in-the-loop review), and added daily behavioral challenge streaks.",
+        "Naveen rebuilt NU Coach from scratch over an 8-week sprint into fixed voice & scenario cockpits with live ASR transcript verification, reasoning pause feedback, 1-tap keyboard fallback on audio drops, verbatim rubric citations, and TransformMe storytelling modes.",
       impact: [
-        "Shifted training from passive video consumption to interactive real-time simulation.",
-        "Solved user hesitation around non-deterministic AI outputs with transparent confidence scores.",
-        "Engineered tactile voice-coaching feedback loops that measure tone, empathy, and clarity.",
-        "Empowered enterprise leaders to practice high-stakes conversations safely."
+        "Secured CEO and executive leadership greenlight for Web, iOS, and Android production release.",
+        "Designed non-punitive audio-AI fallback and explainable turn-level transcript citations.",
+        "Engineered daily XP, streak multiplier, and cohort leaderboard retention loops.",
+        "Shipped TransformMe's bespoke avatar and low-bandwidth avatar-less mobile storytelling module."
       ],
-      tags: ["AI UX", "Conversational AI", "Voice Simulation", "Non-Deterministic States", "Human-in-the-Loop"]
+      tags: ["AI UX", "Conversational AI", "Voice Simulation", "Audio Fallbacks", "Human-in-the-Loop"]
     },
 
     phantasm: {
       title: "Phantasm Solutions",
       type: "Warehouse Management System (WMS) & E-Commerce",
-      role: "UI/UX Designer (July 2024 – January 2025)",
+      role: "UI/UX Designer · UX & Research Lead (July 2024 – January 2025)",
       link: "/phantasm.html",
       problem:
-        "Industrial warehouse operators struggled with slow, error-prone barcode inventory counts, delayed batch order dispatching, and high checkout abandonment in companion e-commerce channels.",
+        "US distributors (American Distributors, Splash Distributors LLC) relied on disconnected warehouse inventory tools, manual wholesale tier spreadsheets, dev-gated storefronts, and disruptive 21+ overlays.",
       solution:
-        "Naveen architected a high-density, low-latency WMS interface optimized for rapid scanning and bulk dispatching. Additionally, he rebuilt the e-commerce purchase funnel with streamlined category filtering and a friction-free 3-step checkout.",
+        "Within a 4-person pod (PM Sainath, UI Designer Prakash Sannisetti, and 3D/Graphic support), Naveen owned competitor audits, flows, wireframe skeletons, and Option 1 conversion concepts—co-designing the Smokewana zero-code customizer, session-persisted 21+ gate, WMS hub, and Flying Kush storefront.",
       impact: [
-        "Achieved 90%+ visual and functional fidelity in close front-end developer handoff.",
-        "Reduced warehouse dispatch errors through high-contrast status feedback.",
-        "Increased e-commerce checkout completion rates."
+        "Launched the Flying Kush multi-surface storefront synced to Smokewana WMS inventory.",
+        "Merged Option 1 conversion wireframes and Option 2 lifestyle blocks into one zero-code customizer.",
+        "Partnered with frontend engineers via weekly QA syncs to ship unified Web, mobile, and WMS flows."
       ],
-      tags: ["WMS Operations", "E-Commerce", "High-Density UX", "Developer Synergy"]
+      tags: ["WMS Operations", "E-Commerce", "Zero-Code Builder", "4-Person Pod"]
     },
 
     dbase: {
@@ -124,12 +124,12 @@ const NAVEEN_KNOWLEDGE = {
       type: "University ERP & Examination Platform",
       role: "Business Executive → UX Contributor (October 2023 – July 2024)",
       problem:
-        "University professors and exam evaluators experienced frustratingly high error rates when entering multi-tier exam marks, leading to thousands of student dispute tickets.",
+        "University professors and exam evaluators faced navigation confusion and form friction when entering multi-tier exam marks.",
       solution:
-        "Naveen conducted extensive on-campus field discovery, observed faculty grading workflows, and redesigned the evaluation task flow into an error-preventing stepped form with instant validation.",
+        "Naveen conducted on-campus field demos, observed faculty grading workflows, and worked with the development lead to redesign evaluation tasks into a clearer stepped form.",
       impact: [
-        "Dramatically reduced grading input errors and examination support tickets.",
-        "Proved the power of user discovery by advocating directly from campus observations."
+        "Streamlined multi-step exam evaluation task flows with engineering.",
+        "Earned Company Chairman commendation for field-led UX advocacy and moved into Product Design."
       ],
       tags: ["User Research", "Campus ERP", "Stepped Form UX", "Field Discovery"]
     }
@@ -160,7 +160,7 @@ const NAVEEN_KNOWLEDGE = {
       "Semantic HTML5 & Modern CSS3"
     ],
     engineeringFidelity:
-      "Because of his B.Tech Engineering foundation, Naveen speaks the language of software engineers. He writes clean HTML/CSS, understands component props and state boundaries, and consistently delivers 95%+ design-to-code fidelity with zero handoff confusion."
+      "Because of his B.Tech Engineering foundation, Naveen speaks the language of software engineers. He writes semantic HTML/CSS, understands component props and state boundaries, and maintains Figma Tokens Studio handoff specs alongside weekly developer QA pairing."
   }
 };
 
@@ -227,7 +227,7 @@ He provides:
 
 📍 **Location**: Eluru, Andhra Pradesh, India (available for remote & worldwide client work)
 📞 **Phone / WhatsApp**: [+91 90323 53678](tel:+919032353678)
-✉️ **Email**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
+✉️ **Email**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
 👉 [Send a Direct Message via Contact Page](/contact.html)`;
   }
 
@@ -268,7 +268,7 @@ He provides:
 
 మీ ప్రాజెక్ట్ గురించి నవీన్‌ను నేరుగా సంప్రదించండి:
 • **ఫోన్ / వాట్సాప్**: [+91 90323 53678](tel:+919032353678)
-• **ఈమెయిల్**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
+• **ఈమెయిల్**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
 • **కాంటాక్ట్ ఫారమ్**: [ఇక్కడ క్లిక్ చేసి మెసేజ్ పంపండి](/contact.html)
 • **లింక్డ్‌ఇన్**: [Naveen Pullagura](https://www.linkedin.com/in/naveen-pullagura-ab7217246/)`;
     }
@@ -277,7 +277,7 @@ He provides:
 
 Connect with him directly to discuss your project:
 • **Phone / WhatsApp**: [+91 90323 53678](tel:+919032353678)
-• **Email**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
+• **Email**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
 • **Direct Message**: [Open Contact Form](/contact.html)
 • **LinkedIn**: [Naveen Pullagura](https://www.linkedin.com/in/naveen-pullagura-ab7217246/)`;
   }
@@ -287,7 +287,7 @@ Connect with him directly to discuss your project:
   // =========================================================================
   if (isTelugu) {
     if (query.includes('ఎవరు') || query.includes('who') || query.includes('గురించి') || query.includes('పరిచయం') || query.includes('profile')) {
-      return `**నవీన్ పుల్లగూర** — లీడ్ ప్రొడక్ట్ డిజైనర్ (B2B SaaS & AI సిస్టమ్స్), NuVeda Learning.
+      return `**నవీన్ పుల్లగూర** — ప్రొడక్ట్ డిజైనర్ (B2B SaaS & AI సిస్టమ్స్), NuVeda Learning.
 • ఇంజనీరింగ్ (B.Tech) బ్యాక్‌గ్రౌండ్ & సిస్టమ్స్ థింకింగ్.
 • NuVeda 360, CALF 2.0, NU Coach రూపకర్త.
 • సంప్రదించడానికి: [కాంటాక్ట్ పేజీ](/contact.html) లేదా [+91 90323 53678](tel:+919032353678).`;
@@ -297,20 +297,20 @@ Connect with him directly to discuss your project:
       return `నవీన్ డిజైన్ ఫిలాసఫీ — 3 సూత్రాలు:
 1. **LISTEN**: సమస్యను పూర్తిగా అర్థం చేసుకున్నాకే రీడిజైన్ చేయడం.
 2. **CLARIFY**: గందరగోళాన్ని తొలగించి సరళమైన నిర్ణయాలు ఇవ్వడం.
-3. **CRAFT**: టోకెన్ల నుండి కోడ్ వరకు 95%+ పర్ఫెక్ట్ క్వాలిటీ అందించడం.`;
+3. **CRAFT**: టోకెన్ల నుండి కోడ్ వరకు డిజైన్ సిస్టమ్ కచ్చితత్వాన్ని కాపాడడం.`;
     }
 
     if (query.includes('నువేదా') || query.includes('nuveda') || query.includes('360')) {
       return `**NuVeda 360** — 0-to-1 SaaS అన్‌బండ్లింగ్:
-• సర్వే క్రియేషన్ సమయాన్ని **90% తగ్గించారు** (30 నిమిషాల నుండి 3 నిమిషాలకు).
-• AI సర్వే జనరేటర్ & 100% వైట్-లేబుల్ టోకెన్ సిస్టమ్ డిజైన్ చేశారు.
+• మాన్యువల్ LMS సర్వే సెటప్‌ను **3-దశల ఆన్‌బోర్డింగ్ & 3-టైర్ AI/టెంప్లేట్ బిల్డర్**గా మార్చారు.
+• AI క్రెడిట్ వాలెట్ & వైట్-లేబుల్ టోకెన్ సిస్టమ్ డిజైన్ చేశారు.
 👉 [కేస్ స్టడీ చదవండి](/nuveda-360.html)`;
     }
 
     if (query.includes('కాంటాక్ట్') || query.includes('ఫోన్') || query.includes('contact') || query.includes('email') || query.includes('మెయిల్') || query.includes('హైర్')) {
       return `నవీన్‌ను నేరుగా సంప్రదించండి:
 • **ఫోన్ / వాట్సాప్**: [+91 90323 53678](tel:+919032353678)
-• **ఈమెయిల్**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
+• **ఈమెయిల్**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
 • **మెసేజ్ పంపండి**: [కాంటాక్ట్ ఫారమ్](/contact.html)
 • **లొకేషన్**: ఏలూరు, ఆంధ్రప్రదేశ్ (రిమోట్ / హైబ్రిడ్).`;
     }
@@ -318,7 +318,7 @@ Connect with him directly to discuss your project:
     // Extra / Out of Scope Telugu Query
     return `ఈ ప్రశ్నకు లేదా ఇతర వివరాల కోసం నేరుగా నవీన్‌ను సంప్రదించండి:
 • **ఫోన్**: [+91 90323 53678](tel:+919032353678)
-• **ఈమెయిల్**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
+• **ఈమెయిల్**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
 • **కాంటాక్ట్ ఫారమ్**: [మెసేజ్ పంపండి](/contact.html)
 నవీన్ మీకు వెంటనే స్పందిస్తారు!`;
   }
@@ -342,9 +342,9 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('summary') ||
     query.includes('bio')
   ) {
-    return `**Naveen Pullagura** is a **Product Designer** specializing in **B2B SaaS & AI Systems**, currently leading design at **NuVeda Learning**.
-• **Foundation**: B.Tech Engineering paired with strong systems-thinking and 95%+ dev fidelity.
-• **Key Work**: NuVeda 360 (90% faster surveys), CALF 2.0 (enterprise LMS), and NU Coach (voice AI).
+    return `**Naveen Pullagura** is a **Product Designer** specializing in **Enterprise AI & B2B SaaS**, currently working at **NuVeda Learning**.
+• **Foundation**: B.Tech Engineering paired with systems thinking and cross-platform Figma token delivery.
+• **Key Work**: NuVeda 360 (standalone SaaS unbundling), CALF 2.0 (4-role LMS & FinOps), and NU Coach (voice AI).
 • **Open to**: Full-time roles, contracts, and freelance projects.
 👉 [View Case Studies](/index.html#work) or [Contact Naveen](/contact.html)`;
   }
@@ -364,7 +364,7 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     return `Naveen's design philosophy follows **3 core principles**:
 1. **01 — LISTEN**: *Understand the work before redesigning the workflow.* Ground designs in real operational pain.
 2. **02 — CLARIFY**: *Turn complexity into confident decisions.* Strip cognitive load for clear choices.
-3. **03 — CRAFT**: *Carry intent down to every detail.* Maintain token consistency and 95%+ engineering fidelity.`;
+3. **03 — CRAFT**: *Carry intent down to every detail.* Maintain token consistency and clean engineering handoff.`;
   }
 
   // =========================================================================
@@ -379,9 +379,9 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('90%')
   ) {
     return `**NuVeda 360 — 0-to-1 SaaS Unbundling & AI Survey Generator**:
-• **Problem**: Feedback tool was trapped in a heavy LMS; took 30+ minutes of manual matrix entry.
-• **Solution**: Unbundled into an autonomous B2B SaaS with an AI prompt-to-survey engine and white-label tokens.
-• **Impact**: **90% reduction in survey creation time** (from 30+ mins to under 3 mins).
+• **Problem**: Feedback tool was trapped in heavy LMS menus with blank table setup and zero white-label onboarding.
+• **Solution**: Unbundled into a standalone SaaS with 3-step self-serve onboarding, a 3-tier builder (AI assistant, templates, manual), and pre-flight AI credit visibility.
+• **Outcome**: Delivered full Figma tokens & edge-state specs to PM/engineering for standalone builds.
 👉 [Read NuVeda 360 Case Study](/nuveda-360.html)`;
   }
 
@@ -395,9 +395,9 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('roles')
   ) {
     return `**CALF 2.0 — Enterprise LMS Architecture Overhaul**:
-• **Problem**: 60+ legacy navigation bottlenecks across 4 personas (Admin, Manager, Facilitator, Learner).
-• **Solution**: Role-tailored workspaces, gamified learning loops (streaks, badges), and real-time analytics.
-• **Impact**: Eliminated bottlenecks, boosted learner retention, and accelerated dev sprint velocity by 20%.
+• **Problem**: Unstandardized legacy hierarchy, shared role menus, and uncapped cloud storage/email spend.
+• **Solution**: Two-phase rollout across 4 role workspaces (Admin, Manager, Facilitator, Learner), revamped course preview, and soft 80%/95% FinOps quota & top-up governance.
+• **Outcome**: Shipped multi-tenant white-label architecture across enterprise deployments with unified Figma tokens.
 👉 [Read CALF 2.0 Case Study](/calf.html)`;
   }
 
@@ -414,9 +414,9 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('conversational')
   ) {
     return `**NU Coach — AI Voice Coaching & Roleplay Platform**:
-• **Problem**: Passive video training failed; early AI prototypes had sterile prompts and erratic latency.
-• **Solution**: Voice-first roleplay with the **5 essential AI UI states** (latency, streaming, low confidence, graceful fallbacks, human-in-the-loop).
-• **Impact**: Safe, tactile practice for high-stakes enterprise conversations (negotiation, performance).
+• **Problem**: PM Deepak's raw Lovable AI prototype had infinite scrolling, cluttered video grids, and no audio failure fallbacks.
+• **Solution**: Fixed voice & scenario cockpits with live ASR transcript verification, thinking pauses, 1-tap keyboard fallback, verbatim rubric citations, and XP/streak loops.
+• **Outcome**: Approved by CEO & leadership and shipped across Web, iOS, and Android (including TransformMe storytelling modes).
 👉 [Read NU Coach Case Study](/nu-coach.html)`;
   }
 
@@ -432,11 +432,10 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('business') ||
     query.includes('efficiency')
   ) {
-    return `Key measurable business outcomes:
-• **90% Workflow Speed**: Slashed 360° survey creation from 30+ mins to <3 mins in NuVeda 360.
-• **20% Sprint Velocity**: Modular Figma token libraries for faster engineering shipping.
-• **95% Code Fidelity**: Direct CSS token architecture eliminating handoff friction.
-• **60+ Bottlenecks Removed**: Overhauled enterprise LMS navigation in CALF 2.0.`;
+    return `Key shipped deliverables & documented outcomes:
+• **NuVeda 360**: Unbundled legacy LMS survey flow into 3-step self-serve onboarding, 3-tier AI/template builder & pre-flight credit wallet.
+• **CALF 2.0**: Two-phase overhaul isolating 4 role workspaces with white-label tokens & FinOps quota alerts.
+• **NU Coach**: 8-week ground-up redesign from Lovable PoC to live Web, iOS & Android release with executive greenlight.`;
   }
 
   // =========================================================================
@@ -450,9 +449,9 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
     query.includes('ecommerce')
   ) {
     return `**Phantasm Solutions — Warehouse Management & E-Commerce**:
-• **WMS**: High-density barcode scanning, real-time inventory tracking, and batch dispatching.
-• **E-Commerce**: Streamlined 3-step checkout funnel that reduced cart abandonment.
-• **Result**: 90%+ design-to-code fidelity with zero handoff confusion.
+• **WMS**: High-contrast barcode intake, pick-lists, and fleet dispatch skeletons synced to storefront orders.
+• **E-Commerce**: Zero-code storefront customizer, wholesale tier pricing, and session-persisted 21+ compliance across the shipped Flying Kush launch.
+• **Role**: UX & Research Lead inside a 4-person pod with weekly frontend QA handoff.
 👉 [View Phantasm Showcase](/phantasm.html)`;
   }
 
@@ -472,7 +471,7 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
 • **Design**: Figma (Tokens Studio, Variables, Auto-Layout), FigJam.
 • **AI Tools**: Claude Code, Antigravity, Gemini.
 • **Code & Tokens**: HTML5, Modern CSS3, JavaScript, Design Token JSON.
-• **Strength**: Engineering background enabling 95%+ dev fidelity.`;
+• **Strength**: Engineering foundation supporting structured Figma token systems and close dev QA pairing.`;
   }
 
   // =========================================================================
@@ -490,10 +489,10 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
   ) {
     return `Connect directly with Naveen:
 • **Phone / WhatsApp**: [+91 90323 53678](tel:+919032353678)
-• **Email**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
-• **Direct Message**: [Open Contact Form](/contact.html)
+• **Email**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
+• **Compose Email Draft**: [Open Contact Form](/contact.html)
 • **LinkedIn**: [Naveen Pullagura](https://www.linkedin.com/in/naveen-pullagura-ab7217246/)
-• **Resume**: Download the verified 1-page PDF from the **Resume** tab.`;
+• **Resume**: Download the 1-page PDF from the **Resume** tab.`;
   }
 
   // =========================================================================
@@ -502,8 +501,8 @@ Ask me about his **case studies**, **design philosophy**, **freelancing availabi
   return `I specialize in Naveen's product design work and portfolio case studies. For this question, extra inquiries, or project discussions, please reach out to Naveen directly:
 
 • **Phone / WhatsApp**: [+91 90323 53678](tel:+919032353678)
-• **Email**: [pullaguranaveen101199@gmail.com](mailto:pullaguranaveen101199@gmail.com)
-• **Direct Message**: [Open Contact Form](/contact.html)
+• **Email**: [pullaguranaveen1011@gmail.com](mailto:pullaguranaveen1011@gmail.com)
+• **Compose Email Draft**: [Open Contact Form](/contact.html)
 • **LinkedIn**: [Naveen Pullagura](https://www.linkedin.com/in/naveen-pullagura-ab7217246/)
 
 He'll be happy to assist you directly!`;

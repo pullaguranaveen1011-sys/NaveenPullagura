@@ -120,6 +120,7 @@
     </script>
     
     <!-- Ethereal Background Glow -->
+    <a href="#cs-main-content" class="skip-link">Skip to case study content</a>
     <div class="cs-bg-ambient-glow" aria-hidden="true"></div>
 
     <!-- Reading Progress Bar -->
@@ -161,7 +162,7 @@
     <!-- Open-Bottom Container Frame -->
     <div class="cs-container-frame">
       <div class="cs-container-card">
-        <main class="cs-page-wrapper">
+        <main class="cs-page-wrapper" id="cs-main-content">
 
           <!-- ======================================================================
                HERO SECTION: THE EVOLUTION OF NU COACH
@@ -177,7 +178,7 @@
             <div class="cs-hero-meta-bar">
               <div class="cs-meta-col">
                 <span class="cs-meta-col-label">ROLE</span>
-                <span class="cs-meta-col-val">Lead Product Designer</span>
+                <span class="cs-meta-col-val">Product Designer (Project Lead)</span>
               </div>
               <div class="cs-meta-col">
                 <span class="cs-meta-col-label">TIMELINE</span>
@@ -207,19 +208,19 @@
             <!-- Executive Recruiter Snapshot Grid (Key Highlights Above The Fold) -->
             <div class="cs-project-snapshot-grid" style="margin-top: 32px; margin-bottom: 24px;">
               <div class="cs-snapshot-item">
-                <span class="cs-snapshot-label">HIGH-TRAFFIC SCALE</span>
-                <span class="cs-snapshot-val">25+ Enterprise Clients</span>
-                <span class="cs-snapshot-sub">10k–50k+ active users per client · Adopted by NIIT &amp; TransformMe</span>
+                <span class="cs-snapshot-label">ENTERPRISE RELEASE</span>
+                <span class="cs-snapshot-val">Corporate Cohorts</span>
+                <span class="cs-snapshot-sub">Deployed across enterprise learners including NIIT &amp; TransformMe</span>
               </div>
               <div class="cs-snapshot-item">
-                <span class="cs-snapshot-label">B2C &amp; CONSUMER MOBILE</span>
-                <span class="cs-snapshot-val">Gamified Mobile App</span>
-                <span class="cs-snapshot-sub">XP scoring algorithms, streak retention &amp; conversational voice roleplay</span>
+                <span class="cs-snapshot-label">ROLE &amp; COLLABORATION</span>
+                <span class="cs-snapshot-val">Lovable PoC → Prod</span>
+                <span class="cs-snapshot-sub">PM Deepak built the AI PoC; Naveen led UX/UI, gamification &amp; Tokens Studio</span>
               </div>
               <div class="cs-snapshot-item">
-                <span class="cs-snapshot-label">PROTOTYPE TO PROD</span>
-                <span class="cs-snapshot-val">Lovable AI → Production</span>
-                <span class="cs-snapshot-sub">Overhauled PM's raw AI build; praised by CEO &amp; greenlit for release</span>
+                <span class="cs-snapshot-label">AUDIO AI &amp; HABIT UX</span>
+                <span class="cs-snapshot-val">Voice + Fallback Flows</span>
+                <span class="cs-snapshot-sub">Live ASR transcript, keyboard switch fallback, XP &amp; streak loops</span>
               </div>
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">CLIENT SPOTLIGHT</span>
@@ -268,7 +269,7 @@
                   <span class="cs-story-callout-title">Closing the Prototype Gap &amp; CEO Buy-In</span>
                 </div>
                 <p class="cs-story-callout-text">
-                  The initial AI prototype validated that an LLM could evaluate workplace interactions, but its endless scrolling and disorienting multi-tile video layout distracted learners from real practice. I led the complete redesign from scratch: eliminating cognitive friction, architecting a focused conversational dialogue cockpit, and engineering a behavioral gamification system (XP points calculated from speed, attempt counts, and response accuracy, paired with weekly streak multipliers). When I presented this redesigned system in an all-hands leadership review, our <strong>CEO and executive team gave enthusiastic appreciation</strong>, immediately greenlighting it for direct production rollout.
+                  PM Deepak's initial AI prototype demonstrated that an LLM could score workplace roleplay inputs, while its endless vertical scrolling and multi-tile video grids crowded the learning workspace. I led the redesign from scratch: simplifying layout clutter, building a focused conversational dialogue cockpit, and structuring behavioral gamification (XP calculated from speed, attempts, and accuracy, paired with weekly streak multipliers). Following an all-hands leadership presentation, the CEO and executive team approved the redesign for production rollout.
                 </p>
               </div>
 
@@ -301,10 +302,10 @@
                     </div>
                     <div class="cs-matrix-cell cs-cell-saas">
                       <div class="cs-cell-tag-row">
-                        <span class="cs-cell-kicker cs-kicker-saas">After / Production UX</span>
+                        <span class="cs-cell-kicker cs-kicker-saas">After / Trade-Off Choice</span>
                       </div>
                       <h4 class="cs-cell-title">Focused Conversational Cockpit</h4>
-                      <p class="cs-cell-desc">Replaced sprawling pages with fixed, thumb-reachable voice &amp; scenario cockpits built around single-task focus.</p>
+                      <p class="cs-cell-desc">Rejected quick CSS patching of the generated PoC; invested 8 weeks in fixed, thumb-reachable voice &amp; scenario cockpits built around single-task focus.</p>
                     </div>
                   </div>
 
@@ -569,10 +570,13 @@
 
             <!-- AI UX Highlight Decision Card -->
             <div class="cs-ai-decision-card">
-              <span class="cs-ai-decision-badge">AI Interaction Highlight</span>
-              <h4>Designing for Human Agency &amp; Trust</h4>
-              <p>
-                Every AI coaching score is paired with verbatim citations from the learner's responses, allowing managers to understand, verify, and act on the feedback with confidence.
+              <span class="cs-ai-decision-badge">Audio-AI Trust, Fallback &amp; Evaluation</span>
+              <h4>Handling Voice Latency, Audio Drops &amp; Non-Punitive Scoring</h4>
+              <p style="margin-bottom: 10px;">
+                In live workplace simulations (such as the <em>Director of IT</em> escalation shown above), background noise, dead-air delays, or ASR clipping can cause unfair scores if left unhandled. Around the cockpit controls (<em>Keyboard</em>, <em>Resume Voice</em>, <em>Save &amp; Exit</em>), I anchored four trust mechanisms: <strong>(1) Live ASR Transcript Verification</strong> so learners see verbatim speech captured in real time alongside waveforms; <strong>(2) Thinking-State Pause</strong> pausing turn pressure during LLM evaluation; <strong>(3) Non-Punitive Retry &amp; 1-Tap Keyboard Switch</strong> holding scoring when mic audio drops so commuters can resume voice or finish by typing without losing progress; and <strong>(4) Verbatim Rubric Citations</strong> tying every post-session rating directly to transcript evidence.
+              </p>
+              <p style="margin: 0;">
+                <strong>Evaluation &amp; Known Gaps:</strong> Reviewed during the 8-week design-to-engineering sprint through edge-case state inspections, Web/iOS/Android UI parity checks, and executive release sign-off; post-launch production telemetry (ASR error rates, voice-to-keyboard fallback frequency, and score appeal rates) is not logged.
               </p>
             </div>
           </section>
@@ -618,7 +622,7 @@
                 <div class="cs-mobile-feature-grid">
                   <div class="cs-mobile-feature-card">
                     <h4 class="cs-mobile-card-title">Thumb-First Action Bar</h4>
-                    <p class="cs-mobile-card-desc">Lower 40% reach zone designed for single-thumb commute practice.</p>
+                    <p class="cs-mobile-card-desc">Bottom reach zone structured for single-thumb commute practice.</p>
                   </div>
 
                   <div class="cs-mobile-feature-card">
@@ -628,7 +632,7 @@
 
                   <div class="cs-mobile-feature-card">
                     <h4 class="cs-mobile-card-title">Offline Resilience</h4>
-                    <p class="cs-mobile-card-desc">Transit-safe local state caching preventing progress dropouts.</p>
+                    <p class="cs-mobile-card-desc">Local state caching designed to retain unsent progress across transit drops.</p>
                   </div>
                 </div>
               </div>
@@ -667,12 +671,12 @@
 
                   <div class="cs-mobile-feature-card">
                     <h4 class="cs-mobile-card-title">Touch-Target Ergonomics</h4>
-                    <p class="cs-mobile-card-desc">Strict 48px+ tap hitboxes preventing accidental scenario misses.</p>
+                    <p class="cs-mobile-card-desc">48px+ tap targets intended to reduce mis-taps on mobile screens.</p>
                   </div>
 
                   <div class="cs-mobile-feature-card">
                     <h4 class="cs-mobile-card-title">Compact Metrics</h4>
-                    <p class="cs-mobile-card-desc">Glanceable composure and empathy metrics under 3 seconds.</p>
+                    <p class="cs-mobile-card-desc">At-a-glance composure and empathy feedback on mobile viewports.</p>
                   </div>
                 </div>
               </div>
@@ -898,27 +902,27 @@
                ====================================================================== -->
           <section class="cs-section" id="outcomes">
             <div class="cs-section-header">
-              <span class="cs-eyebrow">Impact &amp; Production Release</span>
-              <h2 class="cs-heading">Shipped to Production: Transforming Rapid AI Prototypes into Enterprise Software</h2>
+              <span class="cs-eyebrow">Release &amp; Delivery Scope</span>
+              <h2 class="cs-heading">Shipped to Production: Restructuring AI Prototypes for Enterprise Use</h2>
               <p class="cs-subheading">
-                By bridging the gap between raw AI generation and human-centered design, NU Coach was successfully transformed into a live enterprise coaching and simulation platform now running in production.
+                NU Coach moved from an initial Lovable PoC into a production enterprise coaching platform across Web, iOS, and Android.
               </p>
             </div>
 
             <div class="cs-outcomes-card">
               <div class="cs-outcomes-lead">
-                <h3>Live Production Delivery &amp; Measurable Outcomes</h3>
+                <h3>Production Delivery &amp; Supported Scope</h3>
                 <p>
-                  The redesign established complete parity between AI capabilities and enterprise UX standards, successfully deployed across Web, iOS, and Android for active enterprise client training.
+                  The redesign established cross-platform interaction standards across Web, iOS, and Android, earning executive greenlight and shipping into production (including TransformMe's storytelling module); post-launch learner engagement metrics are not yet logged.
                 </p>
               </div>
 
               <div class="cs-metrics-quad">
                 <!-- Stat 1 -->
                 <div class="cs-metric-box">
-                  <div class="cs-metric-stat">100%</div>
-                  <div class="cs-metric-label">Design Token System</div>
-                  <div class="cs-metric-sub">Complete Figma component library across Web, iOS &amp; Android</div>
+                  <div class="cs-metric-stat">Tokens</div>
+                  <div class="cs-metric-label">Cross-Platform System</div>
+                  <div class="cs-metric-sub">Unified Figma library across Web, iOS &amp; Android</div>
                 </div>
 
                 <!-- Stat 2 -->
@@ -951,11 +955,11 @@
           <footer class="cs-footer">
             <h3 class="cs-footer-title">Let's build something extraordinary together.</h3>
             <p class="cs-footer-desc">
-              Looking for a Lead / Senior Product Designer who bridges AI complexity, systems design, and business outcomes? Let's connect.
+              Looking for a Product Designer who bridges AI complexity, systems design, and practical workflows? Let's connect.
             </p>
 
             <div class="cs-footer-actions">
-              <a href="mailto:naveenpullagura@gmail.com?subject=Design%20Opportunity%20-%20Naveen%20Pullagura" class="cs-footer-btn-primary">
+              <a href="mailto:pullaguranaveen1011@gmail.com?subject=Design%20Opportunity%20-%20Naveen%20Pullagura" class="cs-footer-btn-primary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
@@ -978,7 +982,7 @@
               <a href="#" class="cs-footer-sublink" id="back-to-top-btn">Back to Top ↑</a>
             </div>
 
-            <p class="cs-footer-copy">© 2026 Naveen Pullagura · Lead Product Designer</p>
+            <p class="cs-footer-copy">© 2026 Naveen Pullagura · Product Designer</p>
           </footer>
 
         </main>

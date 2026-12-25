@@ -140,6 +140,10 @@ export class CurtainTransitionController {
    */
   navigate(targetUrl, explicitColor) {
     if (this.isTransitioning || !targetUrl) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.href = targetUrl;
+      return;
+    }
     this.isTransitioning = true;
 
     // Safety timeout in case navigation is cancelled or delayed

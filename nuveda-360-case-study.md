@@ -1,12 +1,12 @@
 # NuVeda 360 Survey Platform
 ## Transforming a Fragmented LMS Module into a Scalable Standalone Enterprise AI Product
 
-- **Role**: Lead Product Designer (Solo UX/UI)  
+- **Role**: Product Designer (Project Lead · Solo UX/UI)  
 - **Company**: NuVeda Learning (Enterprise LMS & AI)  
 - **Timeline**: First Handover Project (6 Weeks)  
 - **Target Audience**: HR Leaders, Enterprise Talent Development Managers, People Ops  
 - **Platform**: B2B Enterprise Web Application (Desktop-first)  
-- **Key Impact**: Seamless Standalone IA, 3-Step White-Label Onboarding, AI Survey Generation + Credits Economy, 100% Production Handover to PM & Engineering
+- **Key Impact**: Standalone SaaS Information Architecture, 3-Step White-Label Onboarding, 3-Tier AI Survey Builder + Credit Wallet UX, Production-Ready Figma Handover to PM & Engineering
 
 ---
 
@@ -18,7 +18,7 @@ When I joined NuVeda Learning, leadership wanted to unbundle their internal 360-
 1. **Screen-by-Screen Audit**: Audited every legacy screen to map dead ends, cognitive bottlenecks, and navigation failures.
 2. **Information Architecture & Navigation**: Rebuilt the IA from the ground up, designing intuitive hierarchical dashboards and administrative paths.
 3. **Enterprise Onboarding & White-Labeling**: Designed a 3-step setup (Workspace URL, Custom Branding/Colors, Admin Roles) enabling multi-tenant enterprise adoption.
-4. **AI Survey Creator & Credit Economy**: Designed an AI-assisted survey generator that auto-creates 360 competency rubrics from prompts, supported by a transparent AI Credits purchase and validation system.
+4. **AI Survey Creator & Credit Economy**: Designed an AI-assisted survey generator that creates 360 competency drafts from prompts, paired with an AI Credits top-up modal and pre-flight cost check.
 5. **Systematic PM/Dev Handover**: Delivered production-ready Figma design systems, interaction states, and user flows that unblocked immediate frontend implementation.
 
 ---
@@ -98,12 +98,12 @@ For enterprise buyers, brand alignment and quick time-to-value are paramount. I 
 
 ## 5. The AI-Powered Survey Builder & Credits Economy
 
-The biggest value leap in NU 360 was eliminating the 3–5 hours HR managers spent manually drafting competencies, rating scales, and open-ended questions.
+The main workflow gap in NU 360 was multi-step manual setup when HR managers built competencies, rating scales, and open-ended questions from scratch.
 
 ### 5A. AI Survey Generator Interaction Design
 Instead of starting from a blank page, admins can leverage the AI survey builder:
 - **Input Drawer**: Admin selects the evaluation type (e.g., *"Executive Leadership 360"* or *"Engineering Manager Mid-Year Review"*) and inputs role focus areas.
-- **Interactive Competency Generation**: The AI generates balanced competencies (e.g., Strategic Thinking, Empathy & Mentorship, Execution Speed) with measurable behavioral indicators.
+- **Interactive Competency Generation**: The AI generates role-relevant competencies (e.g., Strategic Thinking, Empathy & Mentorship, Execution Speed) with editable behavioral indicators.
 - **Scannable Review & Inline Edit**: Admins can accept all, reject individual questions, or click to rephrase directly in place before finalizing.
 
 ### 5B. The AI Credits System UX
@@ -138,18 +138,18 @@ A critical part of 360-degree feedback is tracking peer response completion with
 As a solo designer handing over to the Product Manager and engineering team:
 - **Design Tokens & Reusable Components**: Standardized buttons, modals, input fields, badges, and table rows in Figma, aligned with engineering's CSS framework.
 - **Edge-Case Documentation**: Documented empty states, 404/500 errors, character overflow constraints, and mobile-responsive viewport behaviors.
-- **Interactive Prototyping**: Created clickable high-fidelity prototypes demonstrating the entire journey from onboarding to survey launch, allowing the PM to validate user stories prior to sprint planning.
+- **Design Review & Engineering Handover**: Created clickable high-fidelity prototypes demonstrating the flow from onboarding to survey launch so PM and engineering could review user stories before sprint planning.
 
 ---
 
-## 8. Business Impact & Senior Design Reflection
+## 8. Design Handover & Validation Scope
 
-| Metric | Before Redesign | Post-Redesign (NU 360 Standalone) | Impact |
+| Area | Before Redesign | Post-Redesign (NU 360 Standalone) | Handover & Validation Status |
 |---|---|---|---|
-| **Survey Creation Time** | 3–4 Hours (Manual) | **12–15 Minutes (AI-Assisted)** | **~90% time saved** |
-| **New Org Onboarding Time** | Undefined / Manual IT setup | **< 3 Minutes** | **Self-serve B2B onboarding** |
-| **White-Label Readiness** | 0% (CALF LMS branding only) | **100% Multi-Tenant Customization** | **Enterprise sales unblocked** |
-| **UX Consistency & Navigation** | Fragmented LMS sub-pages | **Clean 3-tier SaaS hierarchy** | **Production-ready handover** |
+| **Survey Creation Flow** | Manual entry in LMS matrix tables | **3-Tier Builder (AI, Templates, Manual)** | Handed over in Figma; timed task benchmarks and sample (*n*) not logged |
+| **New Org Onboarding** | Undefined / manual IT setup | **3-Step Self-Serve Wizard** | Subdomain claim, branding & language steps ready for engineering |
+| **White-Label Readiness** | Hardcoded LMS branding only | **Multi-Tenant Custom Theming** | Logo, palette & live rater portal preview specifications |
+| **UX Consistency & Navigation** | Fragmented LMS sub-pages | **Clean 3-tier SaaS hierarchy** | Production-ready Figma tokens & edge-case handover |
 
 ### Senior Design Learnings:
 - **Unbundling is an Architecture Challenge, Not a Skinning Exercise**: You cannot simply pull a feature out of a parent platform and put a new logo on it. You must rethink navigation, user roles, billing, and onboarding from the ground up.

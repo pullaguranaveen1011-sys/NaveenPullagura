@@ -4057,8 +4057,44 @@ html:not(.curtain-opening):not(.curtain-revealing) .curtain-page-transition.stat
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
   .curtain-page-transition {
     display: none !important;
   }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100001;
+  background: #022EB4;
+  color: #FFFFFF;
+  font-family: var(--font-manrope);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.cs-standalone-page :focus-visible {
+  outline: 2px solid #022EB4;
+  outline-offset: 2px;
 }
 

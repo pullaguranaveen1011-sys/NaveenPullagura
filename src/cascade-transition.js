@@ -101,6 +101,11 @@ export class CascadeTransitionController {
    */
   triggerInitialReveal({ holdMs = 950, onComplete } = {}) {
     if (this.isTransitioning) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.hide();
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
     this.isTransitioning = true;
 
     const maxMultiplier = Math.floor((this.columnsCount - 1) / 2);
@@ -159,6 +164,11 @@ export class CascadeTransitionController {
    */
   trigger({ onCovered, onComplete } = {}) {
     if (this.isTransitioning) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof onCovered === 'function') onCovered();
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
     this.isTransitioning = true;
 
     const maxMultiplier = Math.floor((this.columnsCount - 1) / 2);

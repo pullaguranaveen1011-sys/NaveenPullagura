@@ -27,6 +27,9 @@ function initCaseStudy() {
   const backToTopBtn = document.getElementById('back-to-top-btn');
   const containerCard = document.querySelector('.cs-container-card');
 
+  const scrollBehaviorPref = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
   let lastScrollTop = 0;
   const scrollThreshold = 8;
   const topSafeZone = 50;
@@ -40,6 +43,7 @@ function initCaseStudy() {
     whisperPill.className = 'cs-whisper-pill';
     whisperPill.id = 'cs-whisper-pill';
     whisperPill.setAttribute('role', 'button');
+    whisperPill.setAttribute('tabindex', '0');
     whisperPill.setAttribute('aria-label', 'Return to top of case study');
     whisperPill.innerHTML = `
       <div class="cs-whisper-ring-wrap" aria-hidden="true">
@@ -58,17 +62,25 @@ function initCaseStudy() {
     `;
     document.body.appendChild(whisperPill);
 
-    whisperPill.addEventListener('click', () => {
+    const scrollToTopAction = () => {
+      const behavior = scrollBehaviorPref();
       if (containerCard) {
-        containerCard.scrollTo({ top: 0, behavior: 'smooth' });
+        containerCard.scrollTo({ top: 0, behavior });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
       }
       if (navbar) {
         navbar.classList.remove('is-hidden');
         document.body.classList.remove('nav-hidden');
       }
       document.body.classList.remove('whisper-active');
+    };
+    whisperPill.addEventListener('click', scrollToTopAction);
+    whisperPill.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        scrollToTopAction();
+      }
     });
   }
 
@@ -212,13 +224,14 @@ function initCaseStudy() {
       if (targetElement) {
         e.preventDefault();
         const isMobile = isMobileScreen();
+        const behavior = scrollBehaviorPref();
         if (!isMobile && containerCard) {
           const cardRect = containerCard.getBoundingClientRect();
           const targetRect = targetElement.getBoundingClientRect();
           const targetScrollTop = containerCard.scrollTop + (targetRect.top - cardRect.top) - 18;
           containerCard.scrollTo({
             top: Math.max(0, targetScrollTop),
-            behavior: 'smooth'
+            behavior
           });
         } else {
           const headerOffset = 76;
@@ -226,7 +239,7 @@ function initCaseStudy() {
           const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
           window.scrollTo({
             top: offsetPosition,
-            behavior: 'smooth'
+            behavior
           });
         }
       }
@@ -238,10 +251,11 @@ function initCaseStudy() {
     backToTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
       const isMobile = isMobileScreen();
+      const behavior = scrollBehaviorPref();
       if (!isMobile && containerCard) {
-        containerCard.scrollTo({ top: 0, behavior: 'smooth' });
+        containerCard.scrollTo({ top: 0, behavior });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
       }
       if (navbar) {
         navbar.classList.remove('is-hidden');
@@ -263,11 +277,16 @@ function initCaseStudy() {
   // ==========================================================================
   // 3. 5K Retina Lightbox Zoom Modal
   // ==========================================================================
+  let lastZoomTrigger = null;
   let lightboxModal = document.getElementById('cs-lightbox-modal');
   if (!lightboxModal) {
     lightboxModal = document.createElement('div');
     lightboxModal.id = 'cs-lightbox-modal';
     lightboxModal.className = 'cs-lightbox-modal';
+    lightboxModal.setAttribute('role', 'dialog');
+    lightboxModal.setAttribute('aria-modal', 'true');
+    lightboxModal.setAttribute('aria-labelledby', 'cs-lightbox-caption');
+    lightboxModal.setAttribute('aria-hidden', 'true');
     lightboxModal.innerHTML = `
       <div class="cs-lightbox-container">
         <button type="button" class="cs-lightbox-close" id="cs-lightbox-close-btn" aria-label="Close image zoom">✕</button>
@@ -280,6 +299,10 @@ function initCaseStudy() {
     const closeBtn = document.getElementById('cs-lightbox-close-btn');
     const closeLightbox = () => {
       lightboxModal.classList.remove('is-open');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+      if (lastZoomTrigger && typeof lastZoomTrigger.focus === 'function') {
+        lastZoomTrigger.focus();
+      }
     };
 
     closeBtn && closeBtn.addEventListener('click', closeLightbox);
@@ -295,24 +318,41 @@ function initCaseStudy() {
 
   const lightboxImg = document.getElementById('cs-lightbox-img');
   const lightboxCaption = document.getElementById('cs-lightbox-caption');
+  const lightboxCloseBtn = document.getElementById('cs-lightbox-close-btn');
 
-  const openLightbox = (imgSrc, imgAlt) => {
+  const openLightbox = (imgSrc, imgAlt, triggerEl) => {
     if (!lightboxModal || !lightboxImg) return;
+    lastZoomTrigger = triggerEl || document.activeElement;
     lightboxImg.src = imgSrc;
     lightboxImg.alt = imgAlt || 'Zoomed design preview';
     if (lightboxCaption) {
       lightboxCaption.textContent = imgAlt || '5K Retina Architecture Preview';
     }
     lightboxModal.classList.add('is-open');
+    lightboxModal.setAttribute('aria-hidden', 'false');
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.focus();
+      requestAnimationFrame(() => lightboxCloseBtn.focus());
+    }
   };
 
-  // Wire all showcase images to the Lightbox (support high-speed thumbnail + full-res zoom)
+  // Wire all showcase images to the Lightbox (support high-speed thumbnail + full-res zoom + keyboard)
   const zoomableImages = document.querySelectorAll('.cs-showcase-image, .cs-hero-clean-img, [data-zoomable="true"]');
   zoomableImages.forEach((img) => {
     img.setAttribute('title', 'Click to inspect in 5K Retina Lightbox');
-    img.addEventListener('click', () => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `Inspect larger view: ${img.getAttribute('alt') || 'Case study image'}`);
+    const activateZoom = () => {
       const fullSrc = img.getAttribute('data-full-src') || img.getAttribute('src');
-      openLightbox(fullSrc, img.getAttribute('alt'));
+      openLightbox(fullSrc, img.getAttribute('alt'), img);
+    };
+    img.addEventListener('click', activateZoom);
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateZoom();
+      }
     });
   });
 }

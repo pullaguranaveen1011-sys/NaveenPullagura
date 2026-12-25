@@ -58,6 +58,16 @@ function initPortfolio() {
   let isTransitioning = false;
   let currentCompany = 'nuveda';
   let isCompanySwitching = false;
+  let companySwitchTimer = null;
+  let viewScrollLocked = false;
+  let viewScrollUnlockTimer = null;
+  const lockScroll = (ms = 850) => {
+    viewScrollLocked = true;
+    clearTimeout(viewScrollUnlockTimer);
+    viewScrollUnlockTimer = setTimeout(() => {
+      viewScrollLocked = false;
+    }, ms);
+  };
 
   const companies = ['nuveda', 'phantasm', 'dbase', 'personal'];
   const cardElements = {
@@ -83,15 +93,18 @@ function initPortfolio() {
         // Previous company - completed state (soft blue)
         btn.classList.remove('active');
         btn.classList.add('completed');
+        btn.removeAttribute('aria-current');
         if (star) star.setAttribute('fill', '#A8A8FF');
       } else if (btnIdx === targetIdx) {
         // Current active company (vibrant blue)
         btn.classList.add('active');
         btn.classList.remove('completed');
+        btn.setAttribute('aria-current', 'step');
         if (star) star.setAttribute('fill', '#0000FF');
       } else {
         // Upcoming company (unvisited grey)
         btn.classList.remove('active', 'completed');
+        btn.removeAttribute('aria-current');
         if (star) star.setAttribute('fill', '#DFDFDF');
       }
     });
@@ -102,7 +115,7 @@ function initPortfolio() {
   // ==========================================================================
   const switchCompany = (companyName, force = false) => {
     if (isCompanySwitching && !force) return;
-    isCompanySwitching = true;
+    clearTimeout(companySwitchTimer);
     currentCompany = companyName;
     const targetIdx = companies.indexOf(companyName);
 
@@ -115,12 +128,18 @@ function initPortfolio() {
         if (idx < targetIdx) {
           card.classList.remove('is-active', 'is-leaving-down');
           card.classList.add('is-leaving-up');
+          card.setAttribute('inert', '');
+          card.setAttribute('aria-hidden', 'true');
         } else if (idx === targetIdx) {
           card.classList.remove('is-leaving-up', 'is-leaving-down');
           card.classList.add('is-active');
+          card.removeAttribute('inert');
+          card.setAttribute('aria-hidden', 'false');
         } else {
           card.classList.remove('is-active', 'is-leaving-up');
           card.classList.add('is-leaving-down');
+          card.setAttribute('inert', '');
+          card.setAttribute('aria-hidden', 'true');
         }
       });
 
@@ -132,6 +151,13 @@ function initPortfolio() {
       }
     } else {
       // Mobile: Horizontal carousel scroll to targeted card
+      companies.forEach((comp) => {
+        const card = cardElements[comp];
+        if (card) {
+          card.removeAttribute('inert');
+          card.setAttribute('aria-hidden', 'false');
+        }
+      });
       if (workCardsCarousel) {
         const targetCard = cardElements[companyName];
         if (targetCard) {
@@ -145,9 +171,14 @@ function initPortfolio() {
 
     updateIndicators(companyName);
 
-    setTimeout(() => {
+    if (force) {
       isCompanySwitching = false;
-    }, 400);
+    } else {
+      isCompanySwitching = true;
+      companySwitchTimer = setTimeout(() => {
+        isCompanySwitching = false;
+      }, 400);
+    }
   };
 
   // Listen to native horizontal swipe/scroll on mobile carousel
@@ -268,11 +299,19 @@ function initPortfolio() {
       if (v) {
         v.classList.remove('is-active');
         v.setAttribute('aria-hidden', 'true');
+        v.setAttribute('inert', '');
       }
     });
     if (aiTriggerBtn) {
       aiTriggerBtn.classList.remove('is-chat-open');
     }
+  };
+
+  const activateViewPanel = (panel) => {
+    if (!panel) return;
+    panel.classList.add('is-active');
+    panel.setAttribute('aria-hidden', 'false');
+    panel.removeAttribute('inert');
   };
 
   const switchToAIChat = () => {
@@ -285,8 +324,7 @@ function initPortfolio() {
     const targetTrigger = aiTriggerBtn || document.getElementById('ai-chat-trigger-btn');
 
     if (targetChatView) {
-      targetChatView.classList.add('is-active');
-      targetChatView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(targetChatView);
     }
     if (targetTrigger) {
       targetTrigger.classList.add('is-chat-open');
@@ -340,19 +378,18 @@ function initPortfolio() {
     }
   };
 
-  const switchToHero = () => {
+  const switchToHero = (clearHash = true) => {
     dismissAllOverlays();
     deactivateAllViews();
     if (heroView) {
-      heroView.classList.add('is-active');
-      heroView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(heroView);
     }
     setActiveNavPill(null);
     currentView = 'hero';
-    if (window.location.hash) {
+    if (clearHash && window.location.hash) {
       history.replaceState(null, '', window.location.pathname);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const switchToWork = (withIntro = false) => {
@@ -362,8 +399,7 @@ function initPortfolio() {
       dismissAllOverlays();
       deactivateAllViews();
       if (workView) {
-        workView.classList.add('is-active');
-        workView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(workView);
       }
       setActiveNavPill(navWork);
       currentView = 'work';
@@ -376,24 +412,22 @@ function initPortfolio() {
     dismissAllOverlays();
     deactivateAllViews();
     if (nuvedaProjectsView) {
-      nuvedaProjectsView.classList.add('is-active');
-      nuvedaProjectsView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(nuvedaProjectsView);
     }
     setActiveNavPill(navWork);
     currentView = 'nuveda-projects';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const switchToWorkFromProjects = () => {
     dismissAllOverlays();
     deactivateAllViews();
     if (workView) {
-      workView.classList.add('is-active');
-      workView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(workView);
     }
     setActiveNavPill(navWork);
     currentView = 'work';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     switchCompany('nuveda', true);
   };
 
@@ -401,24 +435,22 @@ function initPortfolio() {
     dismissAllOverlays();
     deactivateAllViews();
     if (phantasmProjectsView) {
-      phantasmProjectsView.classList.add('is-active');
-      phantasmProjectsView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(phantasmProjectsView);
     }
     setActiveNavPill(navWork);
     currentView = 'phantasm-projects';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const switchToWorkFromPhantasmProjects = () => {
     dismissAllOverlays();
     deactivateAllViews();
     if (workView) {
-      workView.classList.add('is-active');
-      workView.setAttribute('aria-hidden', 'false');
+      activateViewPanel(workView);
     }
     setActiveNavPill(navWork);
     currentView = 'work';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     switchCompany('phantasm', true);
   };
 
@@ -429,12 +461,11 @@ function initPortfolio() {
       dismissAllOverlays();
       deactivateAllViews();
       if (aboutView) {
-        aboutView.classList.add('is-active');
-        aboutView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(aboutView);
       }
       setActiveNavPill(navAbout);
       currentView = 'about';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
 
@@ -445,19 +476,18 @@ function initPortfolio() {
       dismissAllOverlays();
       deactivateAllViews();
       if (contactView) {
-        contactView.classList.add('is-active');
-        contactView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(contactView);
       }
       setActiveNavPill(navContact);
       currentView = 'contact';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
 
   // ==========================================================================
   // Resume Statement & Download Button (Instant Editorial Stagger Reveal)
   // ==========================================================================
-  const fullResumeQuoteText = '“Your decision to bring me onboard is appreciated — you’re going to see a transformative shift in your product.”';
+  const fullResumeQuoteText = '“Looking for a Product Designer who brings systems clarity to complex workflows? Explore my background and case experience below.”';
 
   const triggerResumeReveal = () => {
     const resumeQuoteEl = document.querySelector('.resume-statement-quote');
@@ -490,12 +520,11 @@ function initPortfolio() {
       if (resumeView) {
         resumeView.classList.remove('is-active');
         void resumeView.offsetWidth; // Force reflow so smooth CSS stagger animations re-trigger
-        resumeView.classList.add('is-active');
-        resumeView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(resumeView);
       }
       setActiveNavPill(navResume);
       currentView = 'resume';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       triggerResumeReveal();
     }
   };
@@ -540,8 +569,7 @@ function initPortfolio() {
         dismissAllOverlays();
         deactivateAllViews();
         if (phantasmProjectsView) {
-          phantasmProjectsView.classList.add('is-active');
-          phantasmProjectsView.setAttribute('aria-hidden', 'false');
+          activateViewPanel(phantasmProjectsView);
         }
         if (navWork) navWork.classList.add('active');
         currentView = 'phantasm-projects';
@@ -555,8 +583,7 @@ function initPortfolio() {
         dismissAllOverlays();
         deactivateAllViews();
         if (nuvedaProjectsView) {
-          nuvedaProjectsView.classList.add('is-active');
-          nuvedaProjectsView.setAttribute('aria-hidden', 'false');
+          activateViewPanel(nuvedaProjectsView);
         }
         if (navWork) navWork.classList.add('active');
         currentView = 'nuveda-projects';
@@ -578,10 +605,10 @@ function initPortfolio() {
       switchToAIChat();
       document.documentElement.classList.remove('preload-nuveda-projects');
     } else if (hash === '#hero' || !hash || hash === '#' || hash === '') {
-      switchToHero();
+      switchToHero(false);
       document.documentElement.classList.remove('preload-nuveda-projects');
     } else {
-      switchToHero();
+      switchToHero(false);
       document.documentElement.classList.remove('preload-nuveda-projects');
     }
   };
@@ -601,16 +628,14 @@ function initPortfolio() {
     } catch (e) {}
 
     const isCurtainTransition = sessionStorage.getItem('curtain_reveal_pending') === '1' || window.__curtainJustRevealed || window.__curtainPendingOnLoad;
+    const h = window.location.hash;
+    const s = window.location.search;
+    const hasDeepLink = Boolean(h && h !== '#' && h !== '#hero') || /view=(work|about|contact|resume|projects|phantasm|ai)/i.test(s);
 
-    // Only skip splash cascade if explicitly returning from a case study via curtain transition
-    if (isCurtainTransition) {
+    // Skip hero splash cascade when returning via curtain transition, deep-linking to a section, or using reduced motion
+    if (isCurtainTransition || hasDeepLink || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       cascadeTransition.hide();
       return;
-    }
-
-    // Reset hash on load so visitor starts at Hero with the iconic greeting splash
-    if (window.location.hash && window.location.hash !== '#hero') {
-      history.replaceState(null, '', window.location.pathname);
     }
 
     // Screen starts covered in pure blue with "Hi, how are you!", holds, then smoothly cascades UP to reveal hero
@@ -641,8 +666,7 @@ function initPortfolio() {
       clearWorkIntroTimers();
       deactivateAllViews();
       if (workView) {
-        workView.classList.add('is-active');
-        workView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(workView);
       }
       setActiveNavPill(navWork);
       currentView = 'work';
@@ -701,8 +725,7 @@ function initPortfolio() {
           // Swap views in background
           deactivateAllViews();
           if (workView) {
-            workView.classList.add('is-active');
-            workView.setAttribute('aria-hidden', 'false');
+            activateViewPanel(workView);
           }
           setActiveNavPill(navWork);
           currentView = 'work';
@@ -760,8 +783,7 @@ function initPortfolio() {
       clearAboutIntroTimers();
       deactivateAllViews();
       if (aboutView) {
-        aboutView.classList.add('is-active');
-        aboutView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(aboutView);
       }
       setActiveNavPill(navAbout);
       currentView = 'about';
@@ -800,8 +822,7 @@ function initPortfolio() {
     const t2 = setTimeout(() => {
       deactivateAllViews();
       if (aboutView) {
-        aboutView.classList.add('is-active');
-        aboutView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(aboutView);
       }
       setActiveNavPill(navAbout);
       currentView = 'about';
@@ -847,8 +868,7 @@ function initPortfolio() {
       clearContactIntroTimers();
       deactivateAllViews();
       if (contactView) {
-        contactView.classList.add('is-active');
-        contactView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(contactView);
       }
       setActiveNavPill(navContact);
       currentView = 'contact';
@@ -887,8 +907,7 @@ function initPortfolio() {
     const t2 = setTimeout(() => {
       deactivateAllViews();
       if (contactView) {
-        contactView.classList.add('is-active');
-        contactView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(contactView);
       }
       setActiveNavPill(navContact);
       currentView = 'contact';
@@ -934,8 +953,7 @@ function initPortfolio() {
       clearResumeIntroTimers();
       deactivateAllViews();
       if (resumeView) {
-        resumeView.classList.add('is-active');
-        resumeView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(resumeView);
       }
       setActiveNavPill(navResume);
       currentView = 'resume';
@@ -974,8 +992,7 @@ function initPortfolio() {
     const t2 = setTimeout(() => {
       deactivateAllViews();
       if (resumeView) {
-        resumeView.classList.add('is-active');
-        resumeView.setAttribute('aria-hidden', 'false');
+        activateViewPanel(resumeView);
       }
       setActiveNavPill(navResume);
       currentView = 'resume';
@@ -1096,7 +1113,7 @@ function initPortfolio() {
   const resumeCardEl = document.getElementById('resume-card');
   if (resumeCardEl) {
     resumeCardEl.addEventListener('click', () => {
-      fastForwardResumeTypewriter();
+      triggerResumeReveal();
     });
   }
 
@@ -1107,6 +1124,13 @@ function initPortfolio() {
       e.preventDefault();
       history.pushState(null, '', '#nuveda-projects');
       switchToNuVedaProjects();
+    });
+    nuvedaShowcase.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        history.pushState(null, '', '#nuveda-projects');
+        switchToNuVedaProjects();
+      }
     });
   }
 
@@ -1217,28 +1241,39 @@ function initPortfolio() {
     });
   });
 
-  // Diamond Indicator clicks
+  // Diamond Indicator clicks & Keyboard Arrow navigation
   indicatorItems.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetCompany = btn.getAttribute('data-company') || 'nuveda';
       if (companies.includes(targetCompany)) {
-        switchCompany(targetCompany);
+        switchCompany(targetCompany, true);
       }
     });
+    btn.addEventListener('keydown', (e) => {
+      const currentIdx = companies.indexOf(currentCompany);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextIdx = Math.min(companies.length - 1, currentIdx + 1);
+        switchCompany(companies[nextIdx], true);
+        indicatorItems[nextIdx]?.focus();
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevIdx = Math.max(0, currentIdx - 1);
+        switchCompany(companies[prevIdx], true);
+        indicatorItems[prevIdx]?.focus();
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (currentView === 'work') {
+      switchCompany(currentCompany, true);
+    }
   });
 
   // ==========================================================================
   // Instant-Sync Wheel Detection (Bidirectional scrolling with momentum absorption)
   // ==========================================================================
-  let viewScrollLocked = false;
-  let viewScrollUnlockTimer = null;
-  const lockScroll = (ms = 850) => {
-    viewScrollLocked = true;
-    clearTimeout(viewScrollUnlockTimer);
-    viewScrollUnlockTimer = setTimeout(() => {
-      viewScrollLocked = false;
-    }, ms);
-  };
 
   window.addEventListener('wheel', (e) => {
     if (viewScrollLocked || isIntroPlaying || isAboutIntroPlaying || isContactIntroPlaying || isResumeIntroPlaying || isTransitioning || isCompanySwitching || currentView === 'nu360-case-study' || currentView === 'ai-chat') {

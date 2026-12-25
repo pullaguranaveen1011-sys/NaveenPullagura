@@ -195,7 +195,7 @@ export class ThemeController {
     // =========================================================================
     this.setupPointerDrag();
 
-    // Split-Circle Swatches Click & Hover
+    // Split-Circle Swatches Click, Focus & Keyboard Navigation
     this.dots.forEach((dot) => {
       dot.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -204,6 +204,28 @@ export class ThemeController {
           this.applyTheme(idx, true);
           this.showTooltip(true);
           this.scheduleHideTooltip();
+        }
+      });
+      dot.addEventListener('focus', () => {
+        this.dockEl.classList.add('is-expanded');
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (!isNaN(idx)) {
+          this.previewTooltip(idx);
+        }
+      });
+      dot.addEventListener('keydown', (e) => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (isNaN(idx)) return;
+        let nextIdx = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          nextIdx = (idx + 1) % THEMES.length;
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          nextIdx = (idx - 1 + THEMES.length) % THEMES.length;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          this.applyTheme(nextIdx, true);
+          this.dots[nextIdx]?.focus();
         }
       });
       dot.addEventListener('mouseenter', () => {
@@ -219,6 +241,15 @@ export class ThemeController {
         }
       });
     });
+
+    if (this.dockEl) {
+      this.dockEl.addEventListener('focusout', (e) => {
+        if (!this.dockEl.contains(e.relatedTarget)) {
+          this.dockEl.classList.remove('is-expanded');
+          this.scheduleHideTooltip();
+        }
+      });
+    }
 
     // Cycle Button / Sun Icon
     if (this.cycleBtn) {
@@ -458,11 +489,9 @@ export class ThemeController {
     if (this.dots.length) {
       this.dots.forEach((dot) => {
         const dotIdx = parseInt(dot.getAttribute('data-index'), 10);
-        if (dotIdx === index) {
-          dot.classList.add('is-active');
-        } else {
-          dot.classList.remove('is-active');
-        }
+        const isActive = dotIdx === index;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
     }
 
